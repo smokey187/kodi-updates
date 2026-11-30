@@ -14,6 +14,11 @@
    "id": "renumber-2",
    "script": "actions/renumber-2.sh",
    "sha256": "c407118a0657073dacae600c459be5e1cfaf246e6e5a32eea9dfd5667f7d27d3"
+  },
+  {
+   "id": "stream-1",
+   "script": "actions/stream-1.sh",
+   "sha256": "82042c8eaa76e45d62d80c74bd2d9df75067a01e99cf929bc1e8f23db7d4441e"
   }
  ],
  "enable": [
@@ -302,6 +307,10 @@
   "addons/plugin.video.youtube/resources/lib/youtube_plugin/kodion/plugin/xbmc/xbmc_plugin.py": {
    "sha256": "d5d93b5bf45888bba3c264bda709f5130e34d0e1d48d5fdbd41f872b3e8e1880",
    "size": 22225
+  },
+  "addons/script.elementum.burst/burst/burst.py": {
+   "sha256": "1d6d7d48b7eecd3b7b4403aaa6064a654e9b2f1b043edc3c070de87cdaee5c7c",
+   "size": 51988
   },
   "addons/script.trakt/default.py": {
    "sha256": "fe8244e489c07738ba0888289ea7949764214c0e05aeb9200c39b74bd92fbce8",
@@ -1441,22 +1450,14 @@
   "7227": "Hagay"
  },
  "notes": [
-  "The \"update complete\" screen now shows what is new in the update",
-  "New Netflix-style home: Trending, Categories, \"Because you watched\", Continue Watching and My List (press Menu on any title)",
-  "Categories on the home screen open their own page: For You, New, Popular Now, Best of All Time and a long row with everything",
-  "The box is ready to play a few seconds sooner after you switch it on",
-  "New Live TV category \"Sweden\": Expressen TV, Di TV, ATG Live and The Pet Collective Sweden",
-  "Movie descriptions on the home screen are now short (one or two sentences); the full text is on the info page",
-  "Live TV channels are numbered in order again: Israel first, then the categories",
-  "Cleaner home screen: the title logo, a short description and one line with year, genre, length and end time",
-  "\"Categories\" in the top-left corner opens a strip of categories",
-  "Every row ends with \"See all\" to browse page by page",
-  "The info page has more room for the description"
+  "Smoother streaming: 4K only when the file is light enough and well seeded (movie up to 6 GB, episode up to 2.5 GB), otherwise 1080p",
+  "Every play searches fresh sources; old cached picks were cleared"
  ],
  "requires": {
   "plugin.video.elementum": "0.1.119",
   "plugin.video.themoviedb.helper": "6.21.5",
   "plugin.video.youtube": "7.4.4a",
+  "script.elementum.burst": "0.0.102",
   "script.trakt": "3.9.0",
   "service.upnext": "1.3.4",
   "skin.arctic.fuse": "0.7.39~omega"
@@ -1465,5 +1466,5 @@
   "chat": "-1005891759548",
   "token": "==QJiAgM7QTHJQAMnIhORsDVR8TT+5EKbUhUcoCA9MCKVYSJx80GAZlVZclUdxlS"
  },
- "version": 21
+ "version": 22
 }

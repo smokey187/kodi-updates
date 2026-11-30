@@ -17,23 +17,24 @@
                 <include content="Widget_Row" condition="True">
                     <param name="id">100601</param>
                     <param name="groupid">100701</param>
-                    <param name="label">Movies</param>
+                    <param name="label">Trending Movies</param>
                     <param name="usewidgetlabel">False</param>
                     <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
                     <param name="transition_include">true</param>
                     <param name="transition_hidden">Control.HasFocus(100601)</param>
                     <param name="grouplistid">400</param>
                     <param name="refocus">$VAR[Action_Hubs_Menu_SetFocus]</param>
                     <param name="detailed">False</param>
-                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-488ad32f) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [String.IsEqual(Container(419).ListItem.Property(guid),guid-c9a1a145)] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
-                    <param name="altvisible">String.IsEqual(Container(419).ListItem.Property(guid),guid-c9a1a145)</param>
+                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-488ad32f) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
                     <param name="busy_isupdating">True</param>
                     <param name="shortstack_enabled">False</param>
                     <param name="shortstack_id">100801</param>
                     <param name="shortstack_visible">[Control.IsVisible(100602) | Control.IsVisible(100603) | Control.IsVisible(100604)]</param>
                     <param name="widgetfade_include">!Skin.HasSetting(Hub.Home.WidgetSelector)</param>
                     <description/>
-                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.elementum/movies/trakt/popular?nfreload=$INFO[Window(Home).Property(NF.WidgetReload)]</content>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=trending_movie&amp;rev=$INFO[Window(Home).Property(NF.Home.Rev)]</content>
                     <include content="Defs_AutoScroll" condition="True">
                         <param name="condition">[!Control.HasFocus(100601) | System.IdleTime(3)]</param>
                     </include>
@@ -47,27 +48,96 @@
                     <onfocus>SetProperty(SideMenu.CurrentName,$LOCALIZE[20342],Home)</onfocus>
                     <onfocus>SetProperty(SideMenu.CurrentItem,0,Home)</onfocus>
                 </include>
+                <include content="Widget_Row" condition="True">
+                    <param name="id">100602</param>
+                    <param name="groupid">100702</param>
+                    <param name="label">$INFO[Window(Home).Property(NF.Home.Because.Movie)]</param>
+                    <param name="usewidgetlabel">False</param>
+                    <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
+                    <param name="transition_include">true</param>
+                    <param name="transition_hidden">Control.HasFocus(100602)</param>
+                    <param name="grouplistid">400</param>
+                    <param name="refocus">$VAR[Action_Hubs_Menu_SetFocus]</param>
+                    <param name="detailed">False</param>
+                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-488ad32f) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
+                    <param name="busy_isupdating">True</param>
+                    <param name="shortstack_enabled">False</param>
+                    <param name="shortstack_id">100802</param>
+                    <param name="shortstack_visible">[Control.IsVisible(100603) | Control.IsVisible(100604) | Control.IsVisible(100605)]</param>
+                    <param name="widgetfade_include">!Skin.HasSetting(Hub.Home.WidgetSelector)</param>
+                    <description/>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=because_movie&amp;rev=$INFO[Window(Home).Property(NF.Home.Rev)]</content>
+                    <include content="Defs_AutoScroll" condition="False">
+                        <param name="condition">[!Control.HasFocus(100602) | System.IdleTime(3)]</param>
+                    </include>
+                    <include content="Action_View_Movement_OnLeft">
+                        <param name="id">100602</param>
+                    </include>
+                    <include content="Action_View_Movement_OnRight">
+                        <param name="id">100602</param>
+                    </include>
+                    <onfocus>SetProperty(SideMenu.CurrentGUID,guid-488ad32f,Home)</onfocus>
+                    <onfocus>SetProperty(SideMenu.CurrentName,$LOCALIZE[20342],Home)</onfocus>
+                    <onfocus>SetProperty(SideMenu.CurrentItem,0,Home)</onfocus>
+                </include>
+                <include content="Widget_Row" condition="True">
+                    <param name="id">100603</param>
+                    <param name="groupid">100703</param>
+                    <param name="label">Continue Watching</param>
+                    <param name="usewidgetlabel">False</param>
+                    <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
+                    <param name="transition_include">true</param>
+                    <param name="transition_hidden">Control.HasFocus(100603)</param>
+                    <param name="grouplistid">400</param>
+                    <param name="refocus">$VAR[Action_Hubs_Menu_SetFocus]</param>
+                    <param name="detailed">False</param>
+                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-488ad32f) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
+                    <param name="busy_isupdating">True</param>
+                    <param name="shortstack_enabled">False</param>
+                    <param name="shortstack_id">100803</param>
+                    <param name="shortstack_visible">[Control.IsVisible(100604) | Control.IsVisible(100605) | Control.IsVisible(100606)]</param>
+                    <param name="widgetfade_include">!Skin.HasSetting(Hub.Home.WidgetSelector)</param>
+                    <description/>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=continue&amp;type=movie&amp;rev=$INFO[Window(Home).Property(NF.Home.Rev)]</content>
+                    <include content="Defs_AutoScroll" condition="False">
+                        <param name="condition">[!Control.HasFocus(100603) | System.IdleTime(3)]</param>
+                    </include>
+                    <include content="Action_View_Movement_OnLeft">
+                        <param name="id">100603</param>
+                    </include>
+                    <include content="Action_View_Movement_OnRight">
+                        <param name="id">100603</param>
+                    </include>
+                    <onfocus>SetProperty(SideMenu.CurrentGUID,guid-488ad32f,Home)</onfocus>
+                    <onfocus>SetProperty(SideMenu.CurrentName,$LOCALIZE[20342],Home)</onfocus>
+                    <onfocus>SetProperty(SideMenu.CurrentItem,0,Home)</onfocus>
+                </include>
                 <!-- Sidemenu Widgets for homemenu 1 $LOCALIZE[20343] -->
                 <include content="Widget_Row" condition="True">
                     <param name="id">101601</param>
                     <param name="groupid">101701</param>
-                    <param name="label">Tv Shows</param>
+                    <param name="label">Trending TV Shows</param>
                     <param name="usewidgetlabel">False</param>
                     <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
                     <param name="transition_include">true</param>
                     <param name="transition_hidden">Control.HasFocus(101601)</param>
                     <param name="grouplistid">400</param>
                     <param name="refocus">$VAR[Action_Hubs_Menu_SetFocus]</param>
                     <param name="detailed">False</param>
-                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-0a9df9a5) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [String.IsEqual(Container(419).ListItem.Property(guid),guid-168e89ce)] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
-                    <param name="altvisible">String.IsEqual(Container(419).ListItem.Property(guid),guid-168e89ce)</param>
+                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-0a9df9a5) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
                     <param name="busy_isupdating">True</param>
                     <param name="shortstack_enabled">False</param>
                     <param name="shortstack_id">101801</param>
                     <param name="shortstack_visible">[Control.IsVisible(101602) | Control.IsVisible(101603) | Control.IsVisible(101604)]</param>
                     <param name="widgetfade_include">!Skin.HasSetting(Hub.Home.WidgetSelector)</param>
                     <description/>
-                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.elementum/shows/trakt/trending?nfreload=$INFO[Window(Home).Property(NF.WidgetReload)]</content>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=trending_tv&amp;rev=$INFO[Window(Home).Property(NF.Home.Rev)]</content>
                     <include content="Defs_AutoScroll" condition="True">
                         <param name="condition">[!Control.HasFocus(101601) | System.IdleTime(3)]</param>
                     </include>
@@ -81,6 +151,74 @@
                     <onfocus>SetProperty(SideMenu.CurrentName,$LOCALIZE[20343],Home)</onfocus>
                     <onfocus>SetProperty(SideMenu.CurrentItem,1,Home)</onfocus>
                 </include>
+                <include content="Widget_Row" condition="True">
+                    <param name="id">101602</param>
+                    <param name="groupid">101702</param>
+                    <param name="label">$INFO[Window(Home).Property(NF.Home.Because.TV)]</param>
+                    <param name="usewidgetlabel">False</param>
+                    <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
+                    <param name="transition_include">true</param>
+                    <param name="transition_hidden">Control.HasFocus(101602)</param>
+                    <param name="grouplistid">400</param>
+                    <param name="refocus">$VAR[Action_Hubs_Menu_SetFocus]</param>
+                    <param name="detailed">False</param>
+                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-0a9df9a5) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
+                    <param name="busy_isupdating">True</param>
+                    <param name="shortstack_enabled">False</param>
+                    <param name="shortstack_id">101802</param>
+                    <param name="shortstack_visible">[Control.IsVisible(101603) | Control.IsVisible(101604) | Control.IsVisible(101605)]</param>
+                    <param name="widgetfade_include">!Skin.HasSetting(Hub.Home.WidgetSelector)</param>
+                    <description/>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=because_tv&amp;rev=$INFO[Window(Home).Property(NF.Home.Rev)]</content>
+                    <include content="Defs_AutoScroll" condition="False">
+                        <param name="condition">[!Control.HasFocus(101602) | System.IdleTime(3)]</param>
+                    </include>
+                    <include content="Action_View_Movement_OnLeft">
+                        <param name="id">101602</param>
+                    </include>
+                    <include content="Action_View_Movement_OnRight">
+                        <param name="id">101602</param>
+                    </include>
+                    <onfocus>SetProperty(SideMenu.CurrentGUID,guid-0a9df9a5,Home)</onfocus>
+                    <onfocus>SetProperty(SideMenu.CurrentName,$LOCALIZE[20343],Home)</onfocus>
+                    <onfocus>SetProperty(SideMenu.CurrentItem,1,Home)</onfocus>
+                </include>
+                <include content="Widget_Row" condition="True">
+                    <param name="id">101603</param>
+                    <param name="groupid">101703</param>
+                    <param name="label">Continue Watching</param>
+                    <param name="usewidgetlabel">False</param>
+                    <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
+                    <param name="transition_include">true</param>
+                    <param name="transition_hidden">Control.HasFocus(101603)</param>
+                    <param name="grouplistid">400</param>
+                    <param name="refocus">$VAR[Action_Hubs_Menu_SetFocus]</param>
+                    <param name="detailed">False</param>
+                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-0a9df9a5) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
+                    <param name="busy_isupdating">True</param>
+                    <param name="shortstack_enabled">False</param>
+                    <param name="shortstack_id">101803</param>
+                    <param name="shortstack_visible">[Control.IsVisible(101604) | Control.IsVisible(101605) | Control.IsVisible(101606)]</param>
+                    <param name="widgetfade_include">!Skin.HasSetting(Hub.Home.WidgetSelector)</param>
+                    <description/>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=continue&amp;type=tv&amp;rev=$INFO[Window(Home).Property(NF.Home.Rev)]</content>
+                    <include content="Defs_AutoScroll" condition="False">
+                        <param name="condition">[!Control.HasFocus(101603) | System.IdleTime(3)]</param>
+                    </include>
+                    <include content="Action_View_Movement_OnLeft">
+                        <param name="id">101603</param>
+                    </include>
+                    <include content="Action_View_Movement_OnRight">
+                        <param name="id">101603</param>
+                    </include>
+                    <onfocus>SetProperty(SideMenu.CurrentGUID,guid-0a9df9a5,Home)</onfocus>
+                    <onfocus>SetProperty(SideMenu.CurrentName,$LOCALIZE[20343],Home)</onfocus>
+                    <onfocus>SetProperty(SideMenu.CurrentItem,1,Home)</onfocus>
+                </include>
                 <!-- Sidemenu Widgets for homemenu 2 $LOCALIZE[31085] -->
                 <include content="Widget_Row" condition="True">
                     <param name="id">102601</param>
@@ -88,13 +226,14 @@
                     <param name="label">Channels</param>
                     <param name="usewidgetlabel">False</param>
                     <param name="include">List_Square_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
                     <param name="transition_include">true</param>
                     <param name="transition_hidden">Control.HasFocus(102601)</param>
                     <param name="grouplistid">400</param>
                     <param name="refocus">$VAR[Action_Hubs_Menu_SetFocus]</param>
                     <param name="detailed">False</param>
-                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-e79824eb) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [String.IsEqual(Container(419).ListItem.Property(guid),guid-27538532)] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
-                    <param name="altvisible">String.IsEqual(Container(419).ListItem.Property(guid),guid-27538532)</param>
+                    <param name="visible">[String.IsEqual(Container(303).ListItem.Property(guid),guid-e79824eb) | [Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.WidgetSelector) + !Skin.HasSetting(Hub.Home.DisableMoveBetweenGroups)]] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
                     <param name="busy_isupdating">True</param>
                     <param name="shortstack_enabled">False</param>
                     <param name="shortstack_id">102801</param>
@@ -121,66 +260,7 @@
     </include>
     <!-- Selector Widgets -->
     <include name="skinvariables-homemenu-widgets-selector">
-        <include content="Widget_EndRow_Selector">
-            <param name="id">419</param>
-            <param name="groupid">429</param>
-            <param name="grouplistid">400</param>
-            <param name="refocus">$VAR[Action_Hubs_Menu_SetFocus]</param>
-            <param name="window_id">Home</param>
-            <visible>True</visible>
-            <content>
-                <!-- Sidemenu EndRow for homemenu 0 $LOCALIZE[20342] -->
-                <item>
-                    <label>Movies</label>
-                    <icon>special://skin/extras/icons/director.png</icon>
-                    <property name="target">videos</property>
-                    <property name="path">plugin://plugin.video.elementum/movies/trakt/popular?nfreload=$INFO[Window(Home).Property(NF.WidgetReload)]</property>
-                    <property name="item">$NUMBER[0]</property>
-                    <property name="guid">guid-c9a1a145</property>
-                    <property name="listid">$NUMBER[100601]</property>
-                    <property name="onfocus_one">SetProperty(TMDbHelper.WidgetContainer,100601)</property>
-                    <property name="onfocus_two">SetProperty(Transition.WidgetStyle,List_Poster_Row,Home)</property>
-                    <label2>$LOCALIZE[24000]</label2>
-                    <onclick>ActivateWindow(videos,plugin://plugin.video.elementum/movies/trakt/popular?nfreload=$INFO[Window(Home).Property(NF.WidgetReload)],return)</onclick>
-                    <visible>[!Integer.IsEqual(Container(100601).NumItems,0) | Container(100601).IsUpdating] + [String.IsEqual(Container(303).ListItem.Property(guid),guid-488ad32f)]</visible>
-                    <visible>String.IsEmpty(Window.Property(Widgets.ResetPosition))</visible>
-                </item>
-                <!-- Sidemenu EndRow for homemenu 1 $LOCALIZE[20343] -->
-                <item>
-                    <label>Tv Shows</label>
-                    <icon>special://skin/extras/icons/film.png</icon>
-                    <property name="target">videos</property>
-                    <property name="path">plugin://plugin.video.elementum/shows/trakt/trending?nfreload=$INFO[Window(Home).Property(NF.WidgetReload)]</property>
-                    <property name="item">$NUMBER[0]</property>
-                    <property name="guid">guid-168e89ce</property>
-                    <property name="listid">$NUMBER[101601]</property>
-                    <property name="onfocus_one">SetProperty(TMDbHelper.WidgetContainer,101601)</property>
-                    <property name="onfocus_two">SetProperty(Transition.WidgetStyle,List_Poster_Row,Home)</property>
-                    <label2>$LOCALIZE[24000]</label2>
-                    <onclick>ActivateWindow(videos,plugin://plugin.video.elementum/shows/trakt/trending?nfreload=$INFO[Window(Home).Property(NF.WidgetReload)],return)</onclick>
-                    <visible>[!Integer.IsEqual(Container(101601).NumItems,0) | Container(101601).IsUpdating] + [String.IsEqual(Container(303).ListItem.Property(guid),guid-0a9df9a5)]</visible>
-                    <visible>String.IsEmpty(Window.Property(Widgets.ResetPosition))</visible>
-                </item>
-                <!-- Sidemenu EndRow for homemenu 2 $LOCALIZE[31085] -->
-                <item>
-                    <label>Channels</label>
-                    <icon>special://skin/extras/icons/tvguide.png</icon>
-                    <property name="target">videos</property>
-                    <property name="path">plugin://plugin.video.tvgroups/</property>
-                    <property name="item">$NUMBER[0]</property>
-                    <property name="guid">guid-27538532</property>
-                    <property name="listid">$NUMBER[102601]</property>
-                    <property name="onfocus_one">SetProperty(TMDbHelper.WidgetContainer,102601)</property>
-                    <property name="onfocus_two">SetProperty(Transition.WidgetStyle,List_Square_Row,Home)</property>
-                    <label2>$LOCALIZE[24000]</label2>
-                    <onclick>ActivateWindow(videos,plugin://plugin.video.tvgroups/,return)</onclick>
-                    <visible>[!Integer.IsEqual(Container(102601).NumItems,0) | Container(102601).IsUpdating] + [String.IsEqual(Container(303).ListItem.Property(guid),guid-e79824eb)]</visible>
-                    <visible>String.IsEmpty(Window.Property(Widgets.ResetPosition))</visible>
-                </item>
-                <!-- Classic Endrow for homemenu -->
-            </content>
-        </include>
-    </include>
+</include>
     <!-- Static Mainmenu -->
     <include name="skinvariables-1101menu-staticitems">
 </include>
@@ -297,15 +377,6 @@
     <!-- Selector Widgets -->
     <include name="skinvariables-1104menu-widgets-selector">
 </include>
-    <!-- Static Mainmenu -->
-    <include name="skinvariables-1106menu-staticitems">
-</include>
-    <!-- Dynamic Submenus -->
-    <include name="skinvariables-1106menu-submenu">
-</include>
-    <!-- Category Spotlights -->
-    <include name="skinvariables-1106menu-spotlight">
-</include>
     <!-- Standard Widgets -->
     <include name="skinvariables-1106menu-widgets">
         <!-- Widget Group -->
@@ -319,7 +390,131 @@
                 <param name="endrow_selector_id">419</param>
                 <param name="window_id">1106</param>
                 <param name="visible">True</param>
-                <!-- Global Widgets for 1106menu -->
+                <!-- Classic Widgets for 1106menu -->
+                <include content="Widget_Row" condition="True">
+                    <param name="id">100601</param>
+                    <param name="groupid">100701</param>
+                    <param name="label">For You</param>
+                    <param name="usewidgetlabel">False</param>
+                    <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
+                    <param name="transition_include">true</param>
+                    <param name="transition_hidden">Control.HasFocus(100601)</param>
+                    <param name="grouplistid">400</param>
+                    <param name="refocus">$VAR[Action_Hubs_Classic_SetFocus]</param>
+                    <param name="detailed">False</param>
+                    <param name="visible">[True] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
+                    <param name="busy_isupdating">True</param>
+                    <param name="shortstack_enabled">False</param>
+                    <param name="shortstack_id">100801</param>
+                    <param name="shortstack_visible">[Control.IsVisible(100602) | Control.IsVisible(100603) | Control.IsVisible(100604)]</param>
+                    <param name="widgetfade_include">!Skin.HasSetting(Hub.1106.WidgetSelector)</param>
+                    <description/>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=cat&amp;list=foryou&amp;type=$INFO[Window(Home).Property(NF.Genre.Type)]&amp;id=$INFO[Window(Home).Property(NF.Genre.Id)]</content>
+                    <include content="Defs_AutoScroll" condition="False">
+                        <param name="condition">[!Control.HasFocus(100601) | System.IdleTime(3)]</param>
+                    </include>
+                    <include content="Action_View_Movement_OnLeft">
+                        <param name="id">100601</param>
+                    </include>
+                    <include content="Action_View_Movement_OnRight">
+                        <param name="id">100601</param>
+                    </include>
+                </include>
+                <include content="Widget_Row" condition="True">
+                    <param name="id">100602</param>
+                    <param name="groupid">100702</param>
+                    <param name="label">New</param>
+                    <param name="usewidgetlabel">False</param>
+                    <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
+                    <param name="transition_include">true</param>
+                    <param name="transition_hidden">Control.HasFocus(100602)</param>
+                    <param name="grouplistid">400</param>
+                    <param name="refocus">$VAR[Action_Hubs_Classic_SetFocus]</param>
+                    <param name="detailed">False</param>
+                    <param name="visible">[True] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
+                    <param name="busy_isupdating">True</param>
+                    <param name="shortstack_enabled">False</param>
+                    <param name="shortstack_id">100802</param>
+                    <param name="shortstack_visible">[Control.IsVisible(100603) | Control.IsVisible(100604) | Control.IsVisible(100605)]</param>
+                    <param name="widgetfade_include">!Skin.HasSetting(Hub.1106.WidgetSelector)</param>
+                    <description/>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=cat&amp;list=new&amp;type=$INFO[Window(Home).Property(NF.Genre.Type)]&amp;id=$INFO[Window(Home).Property(NF.Genre.Id)]</content>
+                    <include content="Defs_AutoScroll" condition="False">
+                        <param name="condition">[!Control.HasFocus(100602) | System.IdleTime(3)]</param>
+                    </include>
+                    <include content="Action_View_Movement_OnLeft">
+                        <param name="id">100602</param>
+                    </include>
+                    <include content="Action_View_Movement_OnRight">
+                        <param name="id">100602</param>
+                    </include>
+                </include>
+                <include content="Widget_Row" condition="True">
+                    <param name="id">100603</param>
+                    <param name="groupid">100703</param>
+                    <param name="label">Popular Now</param>
+                    <param name="usewidgetlabel">False</param>
+                    <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
+                    <param name="transition_include">true</param>
+                    <param name="transition_hidden">Control.HasFocus(100603)</param>
+                    <param name="grouplistid">400</param>
+                    <param name="refocus">$VAR[Action_Hubs_Classic_SetFocus]</param>
+                    <param name="detailed">False</param>
+                    <param name="visible">[True] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
+                    <param name="busy_isupdating">True</param>
+                    <param name="shortstack_enabled">False</param>
+                    <param name="shortstack_id">100803</param>
+                    <param name="shortstack_visible">[Control.IsVisible(100604) | Control.IsVisible(100605) | Control.IsVisible(100606)]</param>
+                    <param name="widgetfade_include">!Skin.HasSetting(Hub.1106.WidgetSelector)</param>
+                    <description/>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=cat&amp;list=popular&amp;type=$INFO[Window(Home).Property(NF.Genre.Type)]&amp;id=$INFO[Window(Home).Property(NF.Genre.Id)]</content>
+                    <include content="Defs_AutoScroll" condition="False">
+                        <param name="condition">[!Control.HasFocus(100603) | System.IdleTime(3)]</param>
+                    </include>
+                    <include content="Action_View_Movement_OnLeft">
+                        <param name="id">100603</param>
+                    </include>
+                    <include content="Action_View_Movement_OnRight">
+                        <param name="id">100603</param>
+                    </include>
+                </include>
+                <include content="Widget_Row" condition="True">
+                    <param name="id">100604</param>
+                    <param name="groupid">100704</param>
+                    <param name="label">Best of All Time</param>
+                    <param name="usewidgetlabel">False</param>
+                    <param name="include">List_Poster_Row</param>
+                    <param name="widgetheight">widget_items_h</param>
+                    <param name="transition_include">true</param>
+                    <param name="transition_hidden">Control.HasFocus(100604)</param>
+                    <param name="grouplistid">400</param>
+                    <param name="refocus">$VAR[Action_Hubs_Classic_SetFocus]</param>
+                    <param name="detailed">False</param>
+                    <param name="visible">[True] + [True] + String.IsEmpty(Window.Property(Widgets.ResetPosition))</param>
+                    <param name="altvisible">False</param>
+                    <param name="busy_isupdating">True</param>
+                    <param name="shortstack_enabled">False</param>
+                    <param name="shortstack_id">100804</param>
+                    <param name="shortstack_visible">[Control.IsVisible(100605) | Control.IsVisible(100606) | Control.IsVisible(100607)]</param>
+                    <param name="widgetfade_include">!Skin.HasSetting(Hub.1106.WidgetSelector)</param>
+                    <description/>
+                    <content sortby="" sortorder="ascending" target="videos" limit="" browse="$VAR[Defs_BrowseLimitedLists]">plugin://plugin.video.nf.home/?row=cat&amp;list=best&amp;type=$INFO[Window(Home).Property(NF.Genre.Type)]&amp;id=$INFO[Window(Home).Property(NF.Genre.Id)]</content>
+                    <include content="Defs_AutoScroll" condition="False">
+                        <param name="condition">[!Control.HasFocus(100604) | System.IdleTime(3)]</param>
+                    </include>
+                    <include content="Action_View_Movement_OnLeft">
+                        <param name="id">100604</param>
+                    </include>
+                    <include content="Action_View_Movement_OnRight">
+                        <param name="id">100604</param>
+                    </include>
+                </include>
             </include>
         </include>
     </include>

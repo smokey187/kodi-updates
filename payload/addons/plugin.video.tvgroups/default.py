@@ -3,7 +3,7 @@
 import sys, os, urllib.parse
 import xbmc, xbmcgui, xbmcplugin, xbmcaddon
 GROUPS = [('ראשי', 'Israel'), ('פולין', 'Poland'), ('חדשות', 'News'), ('ספורט', 'Sports'), ('סרטים', 'Movies'), ('ילדים', 'Kids'),
-          ('מוזיקה', 'Music'), ('טבע ורגיעה', 'Nature & Relax'), ('טיולים ואופנה', 'Travel & Fashion')]
+          ('מוזיקה', 'Music'), ('טבע ורגיעה', 'Nature & Relax'), ('טיולים ואופנה', 'Travel & Fashion'), ('שוודיה', 'Sweden')]
 handle = int(sys.argv[1])
 params = dict(urllib.parse.parse_qsl(sys.argv[2].lstrip('?')))
 path = xbmcaddon.Addon().getAddonInfo('path')

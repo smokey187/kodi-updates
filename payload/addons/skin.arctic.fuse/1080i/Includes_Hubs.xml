@@ -337,11 +337,13 @@
         <include>Background_Transition</include>
         <control type="group" id="340">
             <top>40</top> <!-- claude: room for a longer plot -->
-            <control type="group"><top>-40</top> <!-- keep the info panel where it was -->
+            <control type="group"><top>-90</top> <!-- claude 20261129: info panel 50px higher so the focused row title fits above the posters -->
             <include content="Hub_Widgets_Infopanel">
                 <include content="Info_Panel">
                     <param name="container">Container.</param>
-                    <param name="plotheight">162</param>
+                    <param name="plotheight">122</param> <!-- claude 20261129: 3 lines; nf.home items carry a short plot -->
+                    <param name="plotlabel">$VAR[Label_NF_Plot_Short]</param>
+                    <param name="nf_home">true</param>
                     <param name="plotwidth">1000</param>
                 </include>
             </include>
@@ -388,7 +390,9 @@
         <include content="Hub_Widgets_Infopanel">
             <include content="Info_Panel">
                 <param name="container">Container.</param>
-                    <param name="plotheight">162</param>
+                    <param name="plotheight">122</param> <!-- claude 20261129: 3 lines; nf.home items carry a short plot -->
+                    <param name="plotlabel">$VAR[Label_NF_Plot_Short]</param>
+                    <param name="nf_home">true</param>
                     <param name="plotwidth">1000</param>
                 <param name="visible">!Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301)</param>
                 <param name="details_include">Hub_Standard_SubmenuInfo_HideDetails</param>
@@ -730,6 +734,7 @@
             <control type="group">
                 <visible>!Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) | $EXP[Exp_Hubs_Spotlight_IsFanart]</visible>
                 <visible>!Integer.IsEqual(Container($PARAM[id]).NumItems,0)</visible>
+                <visible>!Window.IsVisible(Home) + !Window.IsVisible(1106)</visible> <!-- claude 20261129: no "Kodi vXX" end row on the home rows -->
                 <include>Furniture_Bottom_WidgetGroups</include>
             </control>
         </control>
@@ -757,6 +762,7 @@
 
     <include name="Hub_Widgets_Grouplist__Def_Layout_Expanded">
         <onup>3002</onup>
+        <onup condition="Window.IsVisible(Home) + [String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20342]) | String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20343])]">SetFocus(9701)</onup> <!-- claude 20261129: Categories button -->
         <include condition="!$EXP[Exp_Hubs_Spotlight_IsSlide]">Hub_Widgets_Grouplist__Def_Layout_Expanded_OnWidgets</include>
         <include condition="$EXP[Exp_Hubs_Spotlight_IsSlide]">Hub_Widgets_Grouplist__Def_Layout_Expanded_OnCategories</include>
     </include>
@@ -764,7 +770,9 @@
     <include name="Hub_Widgets_Grouplist__Def_Layout_Basic">
         <include content="Action_Widget_Top" condition="![Window.IsVisible(Home) + $EXP[Exp_HomeMenu_IsTopBar]]">
             <param name="id">$PARAM[id]</param>
+            <param name="condition">![Window.IsVisible(Home) + [String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20342]) | String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20343])]]</param> <!-- claude 20261129: no bump on Home Movies/TV, Up goes to Categories -->
         </include>
         <onup condition="Window.IsVisible(Home) + $EXP[Exp_HomeMenu_IsTopBar]">SetFocus(303)</onup>
+        <onup condition="Window.IsVisible(Home) + [String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20342]) | String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20343])]">SetFocus(9701)</onup> <!-- claude 20261129: Categories button -->
     </include>
 </includes>

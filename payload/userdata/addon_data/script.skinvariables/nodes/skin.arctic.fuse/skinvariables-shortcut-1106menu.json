@@ -1,0 +1,56 @@
+[
+    {
+        "label": "$INFO[Window(Home).Property(NF.Genre.Name)]",
+        "icon": "special://skin/extras/icons/list-ol.png",
+        "path": "ActivateWindow(1106)",
+        "target": "",
+        "guid": "guid-nfh-cat",
+        "widgets": [
+            {
+                "label": "For You",
+                "path": "plugin://plugin.video.nf.home/?row=cat&list=foryou&type=$INFO[Window(Home).Property(NF.Genre.Type)]&id=$INFO[Window(Home).Property(NF.Genre.Id)]",
+                "icon": "special://skin/extras/icons/star.png",
+                "target": "videos",
+                "guid": "guid-nfh-cat-foryou",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
+            },
+            {
+                "label": "New",
+                "path": "plugin://plugin.video.nf.home/?row=cat&list=new&type=$INFO[Window(Home).Property(NF.Genre.Type)]&id=$INFO[Window(Home).Property(NF.Genre.Id)]",
+                "icon": "special://skin/extras/icons/film.png",
+                "target": "videos",
+                "guid": "guid-nfh-cat-new",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
+            },
+            {
+                "label": "Popular Now",
+                "path": "plugin://plugin.video.nf.home/?row=cat&list=popular&type=$INFO[Window(Home).Property(NF.Genre.Type)]&id=$INFO[Window(Home).Property(NF.Genre.Id)]",
+                "icon": "special://skin/extras/icons/film.png",
+                "target": "videos",
+                "guid": "guid-nfh-cat-popular",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
+            },
+            {
+                "label": "Best of All Time",
+                "path": "plugin://plugin.video.nf.home/?row=cat&list=best&type=$INFO[Window(Home).Property(NF.Genre.Type)]&id=$INFO[Window(Home).Property(NF.Genre.Id)]",
+                "icon": "special://skin/extras/icons/star.png",
+                "target": "videos",
+                "guid": "guid-nfh-cat-best",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
+            },
+            {
+                "label": "All $INFO[Window(Home).Property(NF.Genre.Name)]",
+                "path": "plugin://plugin.video.nf.home/?row=cat&list=all&type=$INFO[Window(Home).Property(NF.Genre.Type)]&id=$INFO[Window(Home).Property(NF.Genre.Id)]",
+                "icon": "special://skin/extras/icons/list-ol.png",
+                "target": "videos",
+                "guid": "guid-nfh-cat-all",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
+            }
+        ]
+    }
+]

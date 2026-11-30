@@ -116,6 +116,9 @@
                 <include>MediaWall_Info_Transition</include>
                 <include content="Info_Panel">
                     <param name="visible">String.IsEmpty(Window.Property(TMDBHelper.WidgetContainer))</param>
+                    <param name="nf_home">true</param> <!-- claude 20261130: same clean panel as Home (logo, plot, one details line) -->
+                    <param name="plotlabel">$VAR[Label_NF_Plot_Short]</param>
+                    <param name="plotwidth">1000</param>
                     <top>80</top>
                     <width>info_panel_w</width>
                     <left>view_side</left>

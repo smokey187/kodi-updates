@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.nf.home" name="Home Rows" version="1.0.0" provider-name="claude">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="plugin.video.themoviedb.helper"/>
+    </requires>
+    <extension point="xbmc.python.pluginsource" library="default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py" start="login"/>
+    <extension point="kodi.context.item">
+        <menu id="kodi.core.main">
+            <item library="context_mylist.py">
+                <label>My List: add / remove</label>
+                <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,episode)] + [String.Contains(ListItem.FileNameAndPath,plugin.video.elementum) | String.Contains(ListItem.FolderPath,plugin.video.elementum) | String.Contains(ListItem.FileNameAndPath,plugin.video.nf.home) | !String.IsEmpty(ListItem.UniqueID(tmdb))]</visible>
+            </item>
+            <item library="context_hide.py">
+                <label>Not interested</label>
+                <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + [String.Contains(ListItem.FileNameAndPath,plugin.video.elementum) | String.Contains(ListItem.FolderPath,plugin.video.elementum) | String.Contains(ListItem.FileNameAndPath,plugin.video.nf.home) | !String.IsEmpty(ListItem.UniqueID(tmdb))]</visible>
+            </item>
+        </menu>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Netflix-style home rows built from what this box watches</summary>
+        <description lang="en_GB">Continue Watching and next episodes, Top Picks and "Because you watched" from this box's own Elementum history (plus Trakt recommendations where Elementum has a Trakt login), My List, Trending and New. Rows are prepared in the background so the home screen stays fast.</description>
+        <platform>all</platform>
+    </extension>
+</addon>

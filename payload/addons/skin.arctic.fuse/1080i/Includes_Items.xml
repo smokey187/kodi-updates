@@ -718,13 +718,13 @@
             <param name="id">4082</param>
             <param name="groupid">4182</param>
             <param name="sliceid">4282</param>
-            <param name="label">Wiki</param>
-            <param name="icon">special://skin/extras/icons/globe.png</param>
+            <param name="label">Comments</param>
+            <param name="icon">special://skin/extras/icons/comments.png</param>
             <onclick>Close</onclick>
             <onclick>runscript(script.wikipedia,wikipedia=$VAR[Path_Wikipedia_Title],tmdb_type=$VAR[Path_Wikipedia_Type])</onclick>
             <onfocus>SetProperty(DetailsView,Critics)</onfocus>
             <include content="DialogInfo_Button_HintLabel">
-                <param name="label">Wiki</param>
+                <param name="label">Comments</param>
             </include>
         </include>
     </include>
@@ -845,8 +845,8 @@
             <include content="Dialog_Side_Button">
                 <param name="id">04</param>
                 <param name="baseid">4</param>
-                <param name="label">Wiki</param>
-                <param name="icon">special://skin/extras/icons/globe.png</param>
+                <param name="label">Comments</param>
+                <param name="icon">special://skin/extras/icons/comments.png</param>
                 <param name="visible">true</param>
                 <param name="include_slide">true</param>
                 <param name="vertical">$PARAM[vertical]</param>
@@ -1026,8 +1026,8 @@
                 <param name="id">4005</param>
                 <param name="groupid">4105</param>
                 <param name="sliceid">4205</param>
-                <param name="label">Wiki</param>
-                <param name="icon">special://skin/extras/icons/globe.png</param>
+                <param name="label">Comments</param>
+                <param name="icon">special://skin/extras/icons/comments.png</param>
                 <param name="zoom_in_delay">180</param>
                 <param name="zoom_in_include">$PARAM[zoom_in_include]</param>
                 <param name="include_slide">true</param>
@@ -1039,7 +1039,7 @@
                 <onfocus>ClearProperty(ReviewsActive)</onfocus>
 
                 <include content="DialogInfo_Button_HintLabel">
-                    <param name="label">Wiki</param>
+                    <param name="label">Comments</param>
                 </include>
             </include>
 

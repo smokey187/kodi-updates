@@ -20,6 +20,102 @@
             <param name="categories">homemenu</param>
         </include>
 
+        <!-- claude 20261129: Netflix-style title of the focused home row, just above its posters -->
+        <control type="label">
+            <left>200</left>
+            <top>536</top>
+            <width>1400</width>
+            <height>44</height>
+            <font>font_main_black</font>
+            <textcolor>main_fg_90</textcolor>
+            <label>$INFO[Window(Home).Property(NF.RowLabel)]</label>
+            <visible>ControlGroup(400).HasFocus() + !String.IsEmpty(Window(Home).Property(NF.RowLabel)) + !String.IsEqual(Window(Home).Property(NF.RowLabel),Categories) + !Window.IsVisible(movieinformation) + !Window.IsVisible(1105)</visible>
+            <animation effect="fade" time="200">VisibleChange</animation>
+        </control>
+
+        <!-- claude 20261130: "Categories" in the top-left corner (next to the clock). Focus = white text + small red dot.
+             Click opens a one-line strip of categories under it (pop 3); a category opens its page. -->
+        <control type="image">
+            <left>230</left>
+            <top>62</top>
+            <width>138</width>
+            <height>4</height>
+            <texture colordiffuse="FFE50914">common/white.png</texture>
+            <visible>[Control.HasFocus(9701) | Control.HasFocus(9702) | Control.HasFocus(9703)] + Control.IsVisible(9701)</visible>
+        </control>
+        <control type="button" id="9701">
+            <left>200</left>
+            <top>19</top>
+            <width>230</width>
+            <height>46</height>
+            <font>font_main_bold</font>
+            <label>Categories</label>
+            <align>left</align>
+            <aligny>center</aligny>
+            <textcolor>main_fg_70</textcolor>
+            <focusedcolor>FFFFFFFF</focusedcolor>
+            <texturenofocus />
+            <texturefocus />
+            <onclick condition="String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20342])">SetFocus(9702)</onclick>
+            <onclick condition="!String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20342])">SetFocus(9703)</onclick>
+            <ondown>400</ondown>
+            <onback>400</onback>
+            <onleft>303</onleft>
+            <visible>[String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20342]) | String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20343])] + !Window.IsVisible(movieinformation) + !Window.IsVisible(1105)</visible>
+            <animation effect="fade" time="200">VisibleChange</animation>
+        </control>
+        <!-- the strip is always loaded (so it reacts at once); it is only shown while one of its lists has focus -->
+        <control type="group">
+            <left>150</left>
+            <top>76</top>
+            <width>1730</width>
+            <height>84</height>
+            <visible>Control.IsVisible(9701)</visible>
+            <animation effect="fade" start="100" end="0" time="0" condition="!Control.HasFocus(9702) + !Control.HasFocus(9703)">Conditional</animation>
+            <animation effect="fade" start="0" end="100" time="160" condition="Control.HasFocus(9702) | Control.HasFocus(9703)">Conditional</animation>
+            <control type="image">
+                <texture colordiffuse="E0141418" border="12">common/box.png</texture>
+            </control>
+            <control type="list" id="9702">
+                <visible>String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20342])</visible>
+                <left>20</left>
+                <right>20</right>
+                <orientation>horizontal</orientation>
+                <scrolltime tween="quadratic" easing="out">150</scrolltime>
+                <onup>9701</onup>
+                <onback>9701</onback>
+                <ondown>400</ondown>
+                <onclick condition="!String.IsEmpty(ListItem.Property(nf.onclick))">RunPlugin($INFO[ListItem.Property(nf.onclick)])</onclick>
+                <include content="NF_CatStrip_Layouts"><param name="id">9702</param></include>
+                <content>plugin://plugin.video.nf.home/?row=genres_movie</content>
+            </control>
+            <control type="list" id="9703">
+                <visible>String.IsEqual(Container(303).ListItem.Label,$LOCALIZE[20343])</visible>
+                <left>20</left>
+                <right>20</right>
+                <orientation>horizontal</orientation>
+                <scrolltime tween="quadratic" easing="out">150</scrolltime>
+                <onup>9701</onup>
+                <onback>9701</onback>
+                <ondown>400</ondown>
+                <onclick condition="!String.IsEmpty(ListItem.Property(nf.onclick))">RunPlugin($INFO[ListItem.Property(nf.onclick)])</onclick>
+                <include content="NF_CatStrip_Layouts"><param name="id">9703</param></include>
+                <content>plugin://plugin.video.nf.home/?row=genres_tv</content>
+            </control>
+        </control>
+
+        <!-- claude 20261130: small clock in the top-left corner (the tab title and date line are hidden on Home) -->
+        <control type="label">
+            <left>40</left>
+            <top>22</top>
+            <width>300</width>
+            <height>40</height>
+            <font>font_main_bold</font>
+            <textcolor>main_fg_70</textcolor>
+            <label>$INFO[System.Time]</label>
+            <visible>!Window.IsVisible(movieinformation) + !Window.IsVisible(1105)</visible>
+        </control>
+
         <!-- Widget Splash -->
         <include>Hub_Widget_Splash</include>
 

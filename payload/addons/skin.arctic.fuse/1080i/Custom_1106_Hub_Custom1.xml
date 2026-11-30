@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="window" id="1106">
+    <include>Action_Blur_Onload</include>
+    <include content="Action_Hubs_Onload">
+        <param name="window_id">1106</param>
+    </include>
+    <controls>
+        <include content="Hub_Controls">
+            <param name="window_id">1106</param>
+            <param name="widgets_only">Skin.HasSetting(Hub.1106.DisableSubmenu)</param>
+            <param name="widgets_include">skinvariables-1106menu-widgetsonly</param>
+            <param name="categories">1106menu</param>
+        </include>
+        <!-- claude 20261129: category page (plugin.video.nf.home) - title of the focused row above its posters -->
+        <control type="label">
+            <left>80</left>
+            <top>536</top>
+            <width>1400</width>
+            <height>44</height>
+            <font>font_main_black</font>
+            <textcolor>main_fg_90</textcolor>
+            <label>$INFO[Window(Home).Property(NF.RowLabel)]</label>
+            <visible>ControlGroup(400).HasFocus() + !String.IsEmpty(Window(Home).Property(NF.RowLabel)) + !Window.IsVisible(movieinformation) + !Window.IsVisible(1105)</visible>
+            <animation effect="fade" time="200">VisibleChange</animation>
+        </control>
+    </controls>
+</window>

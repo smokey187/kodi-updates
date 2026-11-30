@@ -9,9 +9,15 @@
    "id": "renumber-1",
    "script": "actions/renumber-1.sh",
    "sha256": "27217dbc0a101d437147198dc7d63d7fc3588880ae0d483de01ec9984f6be3f1"
+  },
+  {
+   "id": "renumber-2",
+   "script": "actions/renumber-2.sh",
+   "sha256": "c407118a0657073dacae600c459be5e1cfaf246e6e5a32eea9dfd5667f7d27d3"
   }
  ],
  "enable": [
+  "plugin.video.nf.home",
   "plugin.video.tvgroups",
   "plugin.video.tvplive",
   "service.nf.channelguard",
@@ -41,6 +47,134 @@
    "sha256": "fb51e2dfe8f75b7bc8339e65c7138046d31307d532ae5cf6810d735bf587e51e",
    "size": 1102
   },
+  "addons/plugin.video.nf.home/addon.xml": {
+   "sha256": "9fc7983049776759646c05ee13ce45bdd0fc98ea3c49c84b1251a60593304cbd",
+   "size": 2093
+  },
+  "addons/plugin.video.nf.home/context.py": {
+   "sha256": "3f12abb328b71e2f465e421c7ffee0c00f92f6004be457dde8031608d7301a6e",
+   "size": 2907
+  },
+  "addons/plugin.video.nf.home/context_hide.py": {
+   "sha256": "506b286c8cc354adf3a4eb2aa8342c0ff73e07e4c17a74f634423727f52dd8d4",
+   "size": 38
+  },
+  "addons/plugin.video.nf.home/context_mylist.py": {
+   "sha256": "8ff5f50a5ddb54745230ce091c91bcec36beca6d5dbfc5e17d3da3bc89f84a52",
+   "size": 40
+  },
+  "addons/plugin.video.nf.home/default.py": {
+   "sha256": "6d3d74cb2888497630f997638f8d9470a3bede84b420fd3c7d99896e4a4c8b3c",
+   "size": 14437
+  },
+  "addons/plugin.video.nf.home/lib.py": {
+   "sha256": "e544faab0e5b6c0106130de6a48bb2169f6faeded7612946d9b71ac5c31491fa",
+   "size": 30617
+  },
+  "addons/plugin.video.nf.home/resources/genres/10402.png": {
+   "sha256": "1618927a8f5481d17f3add556656c84385aa80fee1d4d38b36fd003d7a53eb65",
+   "size": 3001
+  },
+  "addons/plugin.video.nf.home/resources/genres/10749.png": {
+   "sha256": "a0cd72f98f563b92c479760d3063dba0fdb4ee6a85f1954e0adaec4b555e90b7",
+   "size": 4359
+  },
+  "addons/plugin.video.nf.home/resources/genres/10751.png": {
+   "sha256": "341ff959d8a4a844218c5165c72f96f057d36eb5987a63010f2c7cd7965dae43",
+   "size": 2634
+  },
+  "addons/plugin.video.nf.home/resources/genres/10752.png": {
+   "sha256": "dccefdc0549e47aeb0fb6304dfbcab1461788e0b7dd51e3a83f651cca7449b8b",
+   "size": 2342
+  },
+  "addons/plugin.video.nf.home/resources/genres/10759.png": {
+   "sha256": "c7f353916cfe7a4e9fb7d48ab146c89dfe5f39851c3f6c7910fe8eabd85e1e9e",
+   "size": 6595
+  },
+  "addons/plugin.video.nf.home/resources/genres/10762.png": {
+   "sha256": "5965d3f7e34139ae29ef470d7bf8b5843e37fba1b11a1f23a7d18e534187890f",
+   "size": 2651
+  },
+  "addons/plugin.video.nf.home/resources/genres/10764.png": {
+   "sha256": "bc88c0f66d498c43a7adaf3cd16d44f96457cf1b58d0480c7563a63aec321f6c",
+   "size": 3532
+  },
+  "addons/plugin.video.nf.home/resources/genres/10765.png": {
+   "sha256": "f6528f93e49a3b232c4d1d1534e3c7d392bcd70e5aa14d39de43349c843f3d48",
+   "size": 6413
+  },
+  "addons/plugin.video.nf.home/resources/genres/10768.png": {
+   "sha256": "77a2a0d6f9f059c13c151fc7ae8941cbf3d5f74743abbc113bc32706661fb752",
+   "size": 5926
+  },
+  "addons/plugin.video.nf.home/resources/genres/12.png": {
+   "sha256": "40c7fc4a2ffb74e17d9f9818a7057f571a9b24be323bd32fcbebbc830dd567b7",
+   "size": 4181
+  },
+  "addons/plugin.video.nf.home/resources/genres/14.png": {
+   "sha256": "b45032e02649f2dac7f72ace4c2a9d83fcafc557c64143ceaad7745ae4e7f7be",
+   "size": 3718
+  },
+  "addons/plugin.video.nf.home/resources/genres/16.png": {
+   "sha256": "cd1de295b52d6c3d3812b2c9489d7d9cc795fc8864218f3197e717ebf5e3da91",
+   "size": 4073
+  },
+  "addons/plugin.video.nf.home/resources/genres/18.png": {
+   "sha256": "1e5c693744750542c3fa54b6417957a9e46ff198be92ee3c9baa3578511843a8",
+   "size": 2914
+  },
+  "addons/plugin.video.nf.home/resources/genres/27.png": {
+   "sha256": "29e94714726aca1b09074747676e93051893c3ae3555883251c7d91e867553f9",
+   "size": 2176
+  },
+  "addons/plugin.video.nf.home/resources/genres/28.png": {
+   "sha256": "a1be0dc0db7bdb228559b9dfe5905d31b9a38d80b3a4b353b929d3683ce9a43c",
+   "size": 3179
+  },
+  "addons/plugin.video.nf.home/resources/genres/35.png": {
+   "sha256": "db242984b9c9a2452736d8546af8680e591c6c14d35c8492ce624276d6e1ae7e",
+   "size": 4212
+  },
+  "addons/plugin.video.nf.home/resources/genres/36.png": {
+   "sha256": "833ddbe2b02a770f0e770f6df9c3d15f755e3f381dcf1234909bbe1ab57535d0",
+   "size": 3261
+  },
+  "addons/plugin.video.nf.home/resources/genres/37.png": {
+   "sha256": "8cf7c923368bed5edf7f4be3bf34e766982339456052f6d97002bfba612fffe8",
+   "size": 3996
+  },
+  "addons/plugin.video.nf.home/resources/genres/53.png": {
+   "sha256": "a5afee91bed64be5ff0a21bff9376c0a1452a5aab2138793e85d0be9acf23b2a",
+   "size": 2088
+  },
+  "addons/plugin.video.nf.home/resources/genres/80.png": {
+   "sha256": "f38f018ef2ec66012a9668b826916ad6b342de222110fd2649d2b1d6caaf6d97",
+   "size": 2890
+  },
+  "addons/plugin.video.nf.home/resources/genres/878.png": {
+   "sha256": "1dd33a357778e9ef5bc726974dcb0ed214d62c18d3bf2226f290121797219db0",
+   "size": 2807
+  },
+  "addons/plugin.video.nf.home/resources/genres/9648.png": {
+   "sha256": "c9280d320c0dd8574ff619996d9e0dc1b871e5d4c03a3bf5eaad61a2af24807a",
+   "size": 4107
+  },
+  "addons/plugin.video.nf.home/resources/genres/99.png": {
+   "sha256": "3a389d73e0fb68bbbd6ae94194707ec3984713243fa411ec443cdb11c3a0fa28",
+   "size": 5267
+  },
+  "addons/plugin.video.nf.home/resources/nextpage.png": {
+   "sha256": "883a42a422d8544b9d37d13bf9e9c95aa1ff986b772263b8407a1ab8d7399eea",
+   "size": 10647
+  },
+  "addons/plugin.video.nf.home/resources/seeall.png": {
+   "sha256": "07576b70c996c61055d8e914d3ef68cecab5a066c459adca077d3934e3cb26d3",
+   "size": 10816
+  },
+  "addons/plugin.video.nf.home/service.py": {
+   "sha256": "ffec4865a7febc8a6ee471a3855d58df4b2f33227b9ff7f83f366a6e8dfd3215",
+   "size": 2783
+  },
   "addons/plugin.video.themoviedb.helper/resources/service.py": {
    "sha256": "98379e8363aae62a089c20726dc6cfde487b91159516224b9105026266f8d148",
    "size": 688
@@ -50,16 +184,16 @@
    "size": 482
   },
   "addons/plugin.video.tvgroups/default.py": {
-   "sha256": "b3d145512e4cb5232aa89cf04933ef333f3d9d30dfcdd9f800763f29bd7a4be1",
-   "size": 1353
+   "sha256": "535999ea5233849d7cacd3668ed5f8fd1605af4b652afc900a66b9477fc611d5",
+   "size": 1381
   },
   "addons/plugin.video.tvgroups/grid.py": {
    "sha256": "325df2a1bd990b500aab1648d4be15f4f5a4f77ead87753e162e86c2d3ab143d",
    "size": 2491
   },
   "addons/plugin.video.tvgroups/resources/groups.json": {
-   "sha256": "b676ef3dc097e58dd0c6caee3015458a54e1c632777480abb1996dfc4ac576dd",
-   "size": 2274
+   "sha256": "bb78ce08bbcc0494366166643e698d163dc7ba683822fa5c9f42c98b47b8da81",
+   "size": 2370
   },
   "addons/plugin.video.tvgroups/resources/skins/Default/1080i/tvgrid.xml": {
    "sha256": "3fbd9ce0f2573d4c4ada6087eb5010d73c90b490f57bd1dfdc757176e1ede679",
@@ -145,6 +279,10 @@
    "sha256": "eee9e4d50d271b8f1b12f0de1ea3ff0d923258b053ddbec82c7572585a448d18",
    "size": 15888
   },
+  "addons/plugin.video.tvgroups/resources/tiles/t5_9.png": {
+   "sha256": "b79f521b1b30d004c4b410fb05a06fcb8ca2e2299c2da9899502d4192ce5566a",
+   "size": 13756
+  },
   "addons/plugin.video.tvplive/addon.xml": {
    "sha256": "cf44b3024872f14554cc9166392df981efda30d965147168a6788f9dd64733eb",
    "size": 569
@@ -178,8 +316,8 @@
    "size": 2558
   },
   "addons/service.nf.channelguard/service.py": {
-   "sha256": "a8b283285f95d67814aaa476f341048a08ac268df1d1f0d1ed90b34eb8910782",
-   "size": 9402
+   "sha256": "48fdeb026e6f0e06f4009aa6f78ba26e290c166431afdc516ea4a7b3e3e4ad55",
+   "size": 9882
   },
   "addons/service.nf.channelguard/service.py.v1": {
    "sha256": "02ab7ed36ab9c28a02bd931521e052fd9d832a079022f4325b8abd2c9b15eb99",
@@ -214,7 +352,7 @@
    "size": 5878
   },
   "addons/service.smoke.updater/addon.xml": {
-   "sha256": "980e6aaa3d87a61400201decf787de5fa5714f3fd3f98ef00161f321d19537ae",
+   "sha256": "d6ca2763b6da293f5c70b190e3362735b4038e37f59c46cf001bddcfe5b2fe99",
    "size": 851
   },
   "addons/service.smoke.updater/default.py": {
@@ -222,8 +360,8 @@
    "size": 1231
   },
   "addons/service.smoke.updater/service.py": {
-   "sha256": "ac273f7a96891ede6fada15a014539a90d27192177da2cad35b6312a12df46a0",
-   "size": 24447
+   "sha256": "d1fd8133ca980d9349e74aae98059b82a36cb2408eb0aea1b2a6058e80e2f027",
+   "size": 24645
   },
   "addons/service.studio.logo.fallback/addon.xml": {
    "sha256": "33b400a2f6b0ebfad694019ad5429ad9c35b4c25e4fe789e7f5ea399a73774f9",
@@ -246,8 +384,8 @@
    "size": 2802
   },
   "addons/service.subs.multilang/service.py": {
-   "sha256": "4d3aba7d222e46dcab151f5a65c39cf4f99010760767f18edb8d98da0ac8df2c",
-   "size": 13221
+   "sha256": "a8211978362f670668ed5334f0751549d15c0707cdd3aaa9d0c382eb4f8c7fdc",
+   "size": 13701
   },
   "addons/service.upnext/resources/lib/service_entry.py": {
    "sha256": "ea9a75efa95ee8e35097c4a3d663a089ff8fc068f6f67e8d99eff4f59d920da6",
@@ -256,6 +394,10 @@
   "addons/skin.arctic.fuse/1080i/Custom_1105_Hub_Search.xml": {
    "sha256": "48e3e133d88698c0712fec4811ea70bb2722c2b1f633cee54beb61d4c3f84bed",
    "size": 834
+  },
+  "addons/skin.arctic.fuse/1080i/Custom_1106_Hub_Custom1.xml": {
+   "sha256": "42ac7d029eaba68ac6732788f6ff930665429eb282de0667ca0e37d16b81a189",
+   "size": 1286
   },
   "addons/skin.arctic.fuse/1080i/Custom_1123_Dialog_Trailer.xml": {
    "sha256": "673d19b25ff2b0d088220deb2a0c3d385739d73a8a911334cff87fdff8b49c88",
@@ -290,8 +432,8 @@
    "size": 1470
   },
   "addons/skin.arctic.fuse/1080i/Home.xml": {
-   "sha256": "1e328302865d56ae42dc9e7b9096fd65b3abdc0e86b892548745938a9a34e009",
-   "size": 1032
+   "sha256": "186897eae6ca9af7bfa074aa0fd92b2305cc0a0f396e0232d83916d31b565dba",
+   "size": 6378
   },
   "addons/skin.arctic.fuse/1080i/Includes.xml": {
    "sha256": "f1e7ada5178a66abdf69b57549bc94f45a1c66ba49b6b10caa2ee68b9fd6fcc4",
@@ -322,44 +464,44 @@
    "size": 10116
   },
   "addons/skin.arctic.fuse/1080i/Includes_DialogInfo.xml": {
-   "sha256": "49e1d3bb3bffa04ed44d443429c124c33081a869bdb26a09dbcf70baa9470004",
-   "size": 106609
+   "sha256": "df34dca10a14c105636f6b8c3b372ddbf3e47c9a8db92ab21095666aac91500a",
+   "size": 106809
   },
   "addons/skin.arctic.fuse/1080i/Includes_Expressions.xml": {
    "sha256": "4212b0285ccb05d1cf590ab359595f53cfc60d9e1e9d673b04272c1821a1fb9c",
    "size": 43696
   },
   "addons/skin.arctic.fuse/1080i/Includes_Furniture.xml": {
-   "sha256": "4cb82932c9a12cb9433aea9955ae3f95ddce055d2e51c336cc0986d1f7fc75ba",
-   "size": 32695
+   "sha256": "a84beba95b59f3870c3b88c86c7960e248ce41a86a9e213761aa384b06c65f6c",
+   "size": 33097
   },
   "addons/skin.arctic.fuse/1080i/Includes_Hubs.xml": {
-   "sha256": "9fbd99fcd7435d96b7574a0ce07ba80a269c56de02f2f1b84ae04eb167c242c6",
-   "size": 42241
+   "sha256": "8a74bf1fe367d9fb2313d48831e0b114528862f31d9bc28c3f1909dac9f970c0",
+   "size": 43619
   },
   "addons/skin.arctic.fuse/1080i/Includes_Images.xml": {
    "sha256": "249bee9084d4a221bcb52e46ab235a0ace4470cb10a65a73ac23453c7aaf6985",
    "size": 65007
   },
   "addons/skin.arctic.fuse/1080i/Includes_Info.xml": {
-   "sha256": "fd6d85735ae5f19a798d35ae6a0614a01c73aae36e6085d6f7dd3924695a6c4c",
-   "size": 183192
+   "sha256": "f5d87867406e7d728dd9a0817f9b3602e779d630b5e344faed8c3979b1741aa9",
+   "size": 186227
   },
   "addons/skin.arctic.fuse/1080i/Includes_Items.xml": {
-   "sha256": "650e133357141b1ffb6ab094a87d64f3dfff228ade7dc44fc97c9a88d126ee42",
-   "size": 125105
+   "sha256": "1afdd33719340e011507e3b37aea39eeb8d20aacb2b092355b0f9d3e59760ebd",
+   "size": 125134
   },
   "addons/skin.arctic.fuse/1080i/Includes_Labels.xml": {
-   "sha256": "c743c4d83c19045a5ee193f7c7838cb8b7f04ff03dad06f6e1d09b973ca7e6e6",
-   "size": 155208
+   "sha256": "47dab7d9e53f65ee1c28954663d73049fe4c730b464a642859efa0471cbac820",
+   "size": 155752
   },
   "addons/skin.arctic.fuse/1080i/Includes_Layouts.xml": {
    "sha256": "5bc7272628ecd754251853cf36347df6b9696f0685e33f042c3ac18c771bfd8f",
    "size": 158209
   },
   "addons/skin.arctic.fuse/1080i/Includes_Lists.xml": {
-   "sha256": "9580618e8c1001766bd5c6eb1403af2c1f15b05aae05894c842cc9c31875e685",
-   "size": 70001
+   "sha256": "4c122282baff5ba04095a265bf1d30d56896dd3fe05df61b887152a2cc2502e6",
+   "size": 72671
   },
   "addons/skin.arctic.fuse/1080i/Includes_OSD.xml": {
    "sha256": "ce5c610732309c397b622125d3e36da6b423f6401f0a7fccc4045a867649e1f0",
@@ -390,8 +532,8 @@
    "size": 18634
   },
   "addons/skin.arctic.fuse/1080i/Includes_Views.xml": {
-   "sha256": "49a44bc167690f9050447ed4417b7096aa10387a2c401c7651268b4bc7adbd41",
-   "size": 27268
+   "sha256": "e80acfa532cef188372b5e38b40871a58be751f16e7e0a443d91ea7958f48c46",
+   "size": 27540
   },
   "addons/skin.arctic.fuse/1080i/Includes_Views_Combined.xml": {
    "sha256": "96e7ae72ad642f91fe1f46fa962813698e9667a9f8a36c75330333eeca187c76",
@@ -406,8 +548,8 @@
    "size": 3681
   },
   "addons/skin.arctic.fuse/1080i/Includes_Widgets.xml": {
-   "sha256": "46bdf6b34a02a865e58d146d081e275b872fdac1f84316c8482b61991da6f07a",
-   "size": 41512
+   "sha256": "36621de156ed1915913ce7f0838d034f8feede1111c5d2a75eae3a1d7e53df9d",
+   "size": 42551
   },
   "addons/skin.arctic.fuse/1080i/Timers.xml": {
    "sha256": "ba5b3aef5415d970f8ed0c4bfd6eafb76301040a9a03229fce4d5ccb7ff70abb",
@@ -419,8 +561,8 @@
   },
   "addons/skin.arctic.fuse/1080i/script-skinvariables-generator-includes--kodiprofile-8c34d337b002490eda7727171fcb9dbf.xml": {
    "once": true,
-   "sha256": "6aa7a9f6df0fc2e7f526ba31dc7f3c0434b2d8220b4defec1791d528eeab77e6",
-   "size": 47605
+   "sha256": "e4f7645b7c1e2d8b7cd7f2b150e5b36c33580ffb453a3501d649da2c5c0f5131",
+   "size": 62618
   },
   "addons/skin.arctic.fuse/1080i/script-skinvariables-generator-includes-.xml": {
    "once": true,
@@ -461,9 +603,17 @@
    "sha256": "608c9accf636ac7edf8fba94d70affddfb112541249b16a8233453c29b371021",
    "size": 518
   },
+  "addons/skin.arctic.fuse/shortcuts/generator/data/parts/widgets_row.xmltemplate": {
+   "sha256": "375cebcc1d550b71395bfa613a11c04cab538bbf1984e71aeb8676d56d2f8a5f",
+   "size": 1908
+  },
   "addons/skin.arctic.fuse/shortcuts/generator/data/setup/powermainmenu_item.xml": {
    "sha256": "25cd6868dac4d72fdb6863df2d90791ef16dea2e60b72ac124d6eb9cc0d76a11",
    "size": 2395
+  },
+  "addons/skin.arctic.fuse/shortcuts/generator/data/setup/widgets_row.xml": {
+   "sha256": "a10cd555b0d1b1a860eb77bf97604644147b16532443971404f8268585b27e90",
+   "size": 21786
   },
   "addons/skin.arctic.fuse/shortcuts/skinvariables-generator.json": {
    "once": true,
@@ -482,8 +632,8 @@
   },
   "userdata/addon_data/pvr.iptvsimple/extra.m3u": {
    "once": true,
-   "sha256": "14e1522fed4a9f1d818afca250ca304ce375088577ec1b7cc8a294130959fd61",
-   "size": 30790
+   "sha256": "cdf4a1dc5d439bf590b577c80bfd38b619e9ced7cbd36e00757db0e48f936f91",
+   "size": 32058
   },
   "userdata/addon_data/pvr.iptvsimple/instance-settings-3.xml": {
    "once": true,
@@ -519,6 +669,11 @@
    "once": true,
    "sha256": "337d8b01becd867fbb08007b04c7c042ca77612e0d186d0ac38646d7c221790b",
    "size": 44871
+  },
+  "userdata/addon_data/pvr.iptvsimple/logos/ATG_Live_v2.png": {
+   "once": true,
+   "sha256": "d3db4caebe2237a73c7fe1301850ac5b3cb2bd88de15acfd2e60f6383ef467be",
+   "size": 58812
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Adventure_Earth.png": {
    "once": true,
@@ -585,6 +740,11 @@
    "sha256": "f84783d2c9e31cf1bb695b09ac87af1ac04c76e6f0c87b020f2cac022fe48773",
    "size": 6052
   },
+  "userdata/addon_data/pvr.iptvsimple/logos/Di_TV_v2.png": {
+   "once": true,
+   "sha256": "0395a848acbb0f9b8ee08d47e2e1f64a452b5dc2a202bc7601954a6587a9fc2a",
+   "size": 68991
+  },
   "userdata/addon_data/pvr.iptvsimple/logos/Doctor_Who_Classic_v2.png": {
    "once": true,
    "sha256": "0af649f520bada2b73aff4e984ca1490b69fcd3f82eaef47b41531384cdbb055",
@@ -629,6 +789,11 @@
    "once": true,
    "sha256": "23bf704f3c3fa8656d264fa833cb0e5144760678370fa8ddcc5b521f5e8c5248",
    "size": 19911
+  },
+  "userdata/addon_data/pvr.iptvsimple/logos/Expressen_TV_v2.png": {
+   "once": true,
+   "sha256": "a30842c7079a86e598fdbce810f0d7e8c8ef7e3d1fe2f5ff41cfeb6267c7565e",
+   "size": 155392
   },
   "userdata/addon_data/pvr.iptvsimple/logos/FIFA_Women_v2.png": {
    "once": true,
@@ -1030,6 +1195,11 @@
    "sha256": "8d36324ad89cb0fefdf4274218c616448cec162dc3838840c1c2dddf6ea4bf83",
    "size": 44054
   },
+  "userdata/addon_data/pvr.iptvsimple/logos/The_Pet_Collective_Sweden_v2.png": {
+   "once": true,
+   "sha256": "fe2307b1b1712522565dfbddf31289a8a23e32f395449b39339e149513d6cd68",
+   "size": 40404
+  },
   "userdata/addon_data/pvr.iptvsimple/logos/The_Spa.png": {
    "once": true,
    "sha256": "16b47f6e5b7b777d23d3b6238e2b2cd77f48f03deaf568961054e92b3d6480b2",
@@ -1210,6 +1380,16 @@
    "sha256": "7c9ab2fd06d31ef7110db88f520ec93894e225f9d3adb20c474be830a8d2cc39",
    "size": 202
   },
+  "userdata/addon_data/script.skinvariables/nodes/skin.arctic.fuse/skinvariables-shortcut-1106menu-widgetsonly.json": {
+   "once": true,
+   "sha256": "380fbd3735423ab9f8fa38dfce37869aca87211cd31bf497757f520b42dabb7a",
+   "size": 1599
+  },
+  "userdata/addon_data/script.skinvariables/nodes/skin.arctic.fuse/skinvariables-shortcut-1106menu.json": {
+   "once": true,
+   "sha256": "cb3e234940aa6de507f1162d674f45b87c558bc2b3118d8ac874ab52b0dbe1f0",
+   "size": 2656
+  },
   "userdata/addon_data/script.skinvariables/nodes/skin.arctic.fuse/skinvariables-shortcut-homemenu.json": {
    "once": true,
    "sha256": "9f37a7a5f8efb21ee82e08cbd3fc4bf3590a76d6f898b3f9139a3116e7f22ef8",
@@ -1232,8 +1412,8 @@
   },
   "userdata/addon_data/script.skinvariables/nodes/skin.arctic.fuse/skinvariables-shortcut-sidemenu.json": {
    "once": true,
-   "sha256": "6352aff39f7b268749e2bbe12b39e618bfb22c8fabb62ece8cfd51f975da4edd",
-   "size": 2899
+   "sha256": "43bd8c2204f7cdfd2b61bc42d172a751dfadd3158c7a271275abd51cfc4f49d4",
+   "size": 4669
   },
   "userdata/addon_data/script.skinvariables/nodes/skin.arctic.fuse/skinvariables-shortcut-sidemenu.json.with-cw": {
    "once": true,
@@ -1247,8 +1427,8 @@
   },
   "userdata/addon_data/skin.arctic.fuse/settings.xml": {
    "once": true,
-   "sha256": "12b7c3fa8c86f3cd0315f044d8f5ecd0c2985f68c0d8283703f7bba826c4a7d1",
-   "size": 21880
+   "sha256": "0992fff27cc354b025702612f1a4b1a783c774c0467b646008b4001200a50e05",
+   "size": 21878
   },
   "userdata/keymaps/gen.xml": {
    "once": true,
@@ -1257,8 +1437,22 @@
   }
  },
  "names": {
-  "217f": "Jeff"
+  "217f": "Jeff",
+  "7227": "Hagay"
  },
+ "notes": [
+  "The \"update complete\" screen now shows what is new in the update",
+  "New Netflix-style home: Trending, Categories, \"Because you watched\", Continue Watching and My List (press Menu on any title)",
+  "Categories on the home screen open their own page: For You, New, Popular Now, Best of All Time and a long row with everything",
+  "The box is ready to play a few seconds sooner after you switch it on",
+  "New Live TV category \"Sweden\": Expressen TV, Di TV, ATG Live and The Pet Collective Sweden",
+  "Movie descriptions on the home screen are now short (one or two sentences); the full text is on the info page",
+  "Live TV channels are numbered in order again: Israel first, then the categories",
+  "Cleaner home screen: the title logo, a short description and one line with year, genre, length and end time",
+  "\"Categories\" in the top-left corner opens a strip of categories",
+  "Every row ends with \"See all\" to browse page by page",
+  "The info page has more room for the description"
+ ],
  "requires": {
   "plugin.video.elementum": "0.1.119",
   "plugin.video.themoviedb.helper": "6.21.5",
@@ -1271,5 +1465,5 @@
   "chat": "-1005891759548",
   "token": "==QJiAgM7QTHJQAMnIhORsDVR8TT+5EKbUhUcoCA9MCKVYSJx80GAZlVZclUdxlS"
  },
- "version": 20
+ "version": 21
 }

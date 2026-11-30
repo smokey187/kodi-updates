@@ -14,7 +14,7 @@
             <include content="_Furniture_Top" condition="$PARAM[enabled]">
                 <param name="id">$PARAM[id]</param>
                 <param name="label">$PARAM[label]</param>
-                    <param name="visible">!String.IsEqual(Container.PluginName,plugin.video.elementum)</param>
+                    <param name="visible">!String.IsEqual(Container.PluginName,plugin.video.elementum) + !String.IsEqual(Container.PluginName,plugin.video.nf.home)</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
                 <param name="textcolor_sublabel">$PARAM[textcolor_sublabel]</param>
                 <param name="shadowcolor_sublabel">$PARAM[shadowcolor_sublabel]</param>
@@ -34,12 +34,12 @@
                     <param name="id">$PARAM[id]</param>
                     <param name="textcolor">$PARAM[textcolor]</param>
                     <param name="label">$PARAM[label]</param>
-                    <param name="visible">!String.IsEqual(Container.PluginName,plugin.video.elementum)</param>
+                    <param name="visible">!String.IsEqual(Container.PluginName,plugin.video.elementum) + !String.IsEqual(Container.PluginName,plugin.video.nf.home) + !Window.IsActive(Home)</param> <!-- claude 20261130: no tab title on Home -->
                 </include>
                 <include content="Furniture_DateLabel">
                     <param name="textcolor">$PARAM[textcolor_sublabel]</param>
                     <param name="shadowcolor">$PARAM[shadowcolor_sublabel]</param>
-                    <param name="visible">!Skin.HasSetting(Furniture.EnableClock) + [Window.IsVisible(MyPVRGuide.xml) | Window.IsVisible(MyPVRChannels.xml) | $PARAM[clock]] + !String.IsEqual(Container.PluginName,plugin.video.elementum)</param>
+                    <param name="visible">!Skin.HasSetting(Furniture.EnableClock) + [Window.IsVisible(MyPVRGuide.xml) | Window.IsVisible(MyPVRChannels.xml) | $PARAM[clock]] + !String.IsEqual(Container.PluginName,plugin.video.elementum) + !String.IsEqual(Container.PluginName,plugin.video.nf.home) + !Window.IsActive(Home)</param>
                 </include>
             </control>
         </control>
@@ -81,7 +81,7 @@
             <include content="_Furniture_Bottom_WidgetGroups" condition="!$EXP[Exp_Footer_BottomLeft_IsVisible]">
                 <param name="icon">$PARAM[icon]</param>
                 <param name="label">$PARAM[label]</param>
-                    <param name="visible">!String.IsEqual(Container.PluginName,plugin.video.elementum)</param>
+                    <param name="visible">!String.IsEqual(Container.PluginName,plugin.video.elementum) + !String.IsEqual(Container.PluginName,plugin.video.nf.home)</param>
                 <param name="dim">$PARAM[dim]</param>
                 <param name="condition">$PARAM[condition]</param>
             </include>
@@ -106,7 +106,7 @@
                             <include content="Info_Viewline">
                                 <param name="library_condition">false</param>
                                 <param name="label">$PARAM[label]</param>
-                    <param name="visible">!String.IsEqual(Container.PluginName,plugin.video.elementum)</param>
+                    <param name="visible">!String.IsEqual(Container.PluginName,plugin.video.elementum) + !String.IsEqual(Container.PluginName,plugin.video.nf.home)</param>
                                 <param name="custom_icon_condition">Skin.HasSetting(Furniture.EnableViewLineIcons)</param>
                                 <param name="custom_icon">$PARAM[icon]</param>
                                 <top>0</top>

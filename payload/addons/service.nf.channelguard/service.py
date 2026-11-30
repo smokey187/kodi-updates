@@ -1,4 +1,17 @@
 # -*- coding: utf-8 -*-
+# NF boot priority (claude 20261129): let Elementum start first so the box is ready to play sooner
+def _nf_wait_for_elementum(limit=45):
+    import socket, time, xbmc
+    mon, t0 = xbmc.Monitor(), time.time()
+    while time.time() - t0 < limit and not mon.abortRequested():
+        try:
+            socket.create_connection(('127.0.0.1', 65220), 1).close()
+            return
+        except Exception:
+            mon.waitForAbort(1)
+_nf_wait_for_elementum()
+# /NF boot priority
+
 # Live channel guard:
 # - a channel that fails to open is remembered for a while, and its backup (" - גיבוי", " - גיבוי 2", ...)
 #   is opened instead, now and the next times it is chosen;

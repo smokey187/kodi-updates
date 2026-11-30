@@ -3,7 +3,7 @@
 
     <include name="Widget_Label">
         <param name="usewidgetlabel">false</param>
-        <param name="labelvisible">false</param>
+        <param name="labelvisible">true</param>
         <param name="labeltop">widget_label_t</param>
         <param name="labelheight">widget_label_h</param>
         <definition>
@@ -24,6 +24,9 @@
                     <top>20</top>
                     <left>0</left>
                     <visible>!Integer.IsEqual(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | $PARAM[busy_visible]</visible>
+                    <!-- claude 20261129: on Home the focused row's title moves up next to the hero (NF.RowLabel), its own label would be cut -->
+                    <visible>[!Control.HasFocus($PARAM[id]) + ControlGroup(400).HasFocus()] | ![Window.IsVisible(Home) | Window.IsVisible(1106)]</visible>
+                    <visible>String.IsEmpty(Container($PARAM[id]).ListItem.Property(nf.chip))</visible> <!-- category chips row has no title (See all tiles also carry nf.onclick) -->
                 </include>
 
                 <include content="Info_Viewline" condition="$PARAM[labelvisible] + [$PARAM[usewidgetlabel]]">
@@ -111,10 +114,13 @@
                 <animation effect="fade" start="100" end="0" time="0" condition="[Container($PARAM[id]).IsUpdating | $PARAM[busy_isupdating]] + $PARAM[busy_visible]">Conditional</animation>
                 <visible>$PARAM[visible] + [Container($PARAM[id]).IsUpdating | !Integer.IsEqual(Container($PARAM[id]).NumItems,0) | $PARAM[altvisible] | !String.IsEmpty(Window(Home).Property(NF.WidgetWait))]</visible>
                 <onfocus>SetProperty(Slide.WidgetContainer,$PARAM[id])</onfocus>
+                <onfocus>SetProperty(NF.RowLabel,"$PARAM[label]",Home)</onfocus>
                 <include>Action_View_SlideOver_OnFocus</include>
                 <!-- claude 20261115: Netflix-style - a movie opens its info page (with Play); every other item keeps
                      Kodi's default click, because a container runs onclick only when a condition is met -->
                 <onclick condition="String.IsEqual(ListItem.DBType,movie) + !ListItem.IsFolder">Action(Info)</onclick>
+                <!-- claude 20261129: category chips open their page directly (no Videos window underneath, so Back goes home) -->
+                <onclick condition="!String.IsEmpty(ListItem.Property(nf.onclick))">RunPlugin($INFO[ListItem.Property(nf.onclick)])</onclick>
 
                 <include content="Animation_Widget_FadeOut" condition="$PARAM[widgetfade_include]">
                     <param name="condition">!Control.HasFocus($PARAM[id]) + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),$PARAM[id])</param>
@@ -525,7 +531,7 @@
                 <param name="groupid">$PARAM[groupid]</param>
                 <param name="label">$PARAM[label]</param>
                 <param name="usewidgetlabel">$PARAM[usewidgetlabel]</param>
-                <param name="labelvisible">false</param>
+                <param name="labelvisible">true</param>
                 <param name="infowidget">true</param>
                 <param name="include">$PARAM[include]</param>
                 <param name="visible">$PARAM[visible]</param>
@@ -551,8 +557,10 @@
 
     <include name="Widget_Row">
         <param name="grouplistid">5000</param>
+        <param name="widgetheight">widget_items_h</param>  <!-- claude 20261129: slim rows (Genre style) pass a smaller height -->
         <definition>
             <include content="_Widget_Row">
+                <param name="widgetheight">$PARAM[widgetheight]</param>
                 <param name="id">$PARAM[id]</param>
                 <param name="groupid">$PARAM[groupid]</param>
                 <param name="label">$PARAM[label]</param>

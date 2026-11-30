@@ -51,6 +51,9 @@
             <!-- claude 20261125: the ratings row sat under the section heading (Production / Videos...) - stars go in the details line instead -->
             <param name="ratings">false</param>
             <param name="starrating">true</param>
+            <param name="plotheight">162</param> <!-- claude 20261130: logo/details 90px higher, plot gets 4 wider lines -->
+            <param name="plotwidth">880</param>
+            <top>-90</top>
         </include>
         <include content="Info_Viewline">
             <param name="label">$VAR[Label_Info_ViewLine_Sub]</param>

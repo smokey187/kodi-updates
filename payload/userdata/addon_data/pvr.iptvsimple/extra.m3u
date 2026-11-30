@@ -331,3 +331,19 @@ https://d3bxvshzgfq6in.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:mimetype=application/vnd.apple.mpegurl
 https://zoomoo-samsungau.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="ExpressenTV.se" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Expressen_TV_v2.png",Expressen TV
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx2/playlist.m3u8
+#EXTINF:-1 tvg-id="DiTV.se" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Di_TV_v2.png",Di TV
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://cdn0-03837-liveedge0.dna.ip-only.net/03837-liveedge0/smil:03837-tx4/playlist.m3u8
+#EXTINF:-1 tvg-id="ATGLive.se" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/ATG_Live_v2.png",ATG Live
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-HL/atg-kanal-15-02a-rr.m3u8
+#EXTINF:-1 tvg-id="ThePetCollective.se" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/The_Pet_Collective_Sweden_v2.png",The Pet Collective Sweden
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://the-pet-collective-international-se.samsung.wurl.tv/playlist.m3u8

@@ -383,7 +383,7 @@ def install():
         else:
             created.append(path)
     st['pending'] = {'version': ver, 'from': st.get('version', 0), 'backup': bdir, 'files': todo, 'created': created,
-                     'skin': xbmc.getSkinDir(), 'enable': man.get('enable', []), 'actions': READY['acts'],
+                     'skin': xbmc.getSkinDir(), 'enable': man.get('enable', []), 'actions': READY['acts'], 'notes': man.get('notes', []),
                      'once': {p: m['sha256'] for p, m in man['files'].items() if m.get('once')}}
     save_state(st)
     if todo:
@@ -472,7 +472,8 @@ def verify_pending(monitor, restarted=True):
     st['applied'] = p.get('once', {})
     st['pending'] = None
     st['finish'] = {'version': p['version'], 'from': p.get('from', '?'), 'files': len(p['files']),
-                    'actions': list(p.get('actions', [])), 'results': {}, 'running': None, 'started': 0}
+                    'actions': list(p.get('actions', [])), 'results': {}, 'running': None, 'started': 0,
+                    'notes': p.get('notes', [])}
     save_state(st)
     prune_backups()
     finish(monitor)
@@ -566,6 +567,8 @@ def finish(monitor):
     status('uptodate', 'Up to date · v%d' % f['version'], f['version'])
     log('version %d installed: %s' % (f['version'], f['results']))
     msg = 'Your box is up to date - version %d.' % f['version']
+    if f.get('notes'):
+        msg += "[CR][CR][B]What's new[/B][CR]" + '[CR]'.join('- ' + n for n in f['notes'][:4])
     if bad:
         msg += '[CR]Note: %s did not finish.' % ', '.join(sorted(bad))
     xbmcgui.Dialog().ok('Box update complete', msg)

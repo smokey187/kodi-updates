@@ -6,13 +6,31 @@
         "target": "videos",
         "widgets": [
             {
-                "label": "Movies",
-                "path": "plugin://plugin.video.elementum/movies/trakt/popular?nfreload=$INFO[Window(Home).Property(NF.WidgetReload)]",
+                "label": "Trending Movies",
+                "path": "plugin://plugin.video.nf.home/?row=trending_movie&rev=$INFO[Window(Home).Property(NF.Home.Rev)]",
                 "icon": "special://skin/extras/icons/director.png",
                 "target": "videos",
                 "guid": "guid-c9a1a145",
                 "widget_style": "Poster",
                 "widget_autoscroll": "True"
+            },
+            {
+                "label": "$INFO[Window(Home).Property(NF.Home.Because.Movie)]",
+                "path": "plugin://plugin.video.nf.home/?row=because_movie&rev=$INFO[Window(Home).Property(NF.Home.Rev)]",
+                "icon": "special://skin/extras/icons/film.png",
+                "target": "videos",
+                "guid": "guid-nfh-m-because",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
+            },
+            {
+                "label": "Continue Watching",
+                "path": "plugin://plugin.video.nf.home/?row=continue&type=movie&rev=$INFO[Window(Home).Property(NF.Home.Rev)]",
+                "icon": "special://skin/extras/icons/play.png",
+                "target": "videos",
+                "guid": "guid-nfh-m-cw",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
             }
         ],
         "guid": "guid-488ad32f",
@@ -38,13 +56,31 @@
         "target": "videos",
         "widgets": [
             {
-                "label": "Tv Shows",
-                "path": "plugin://plugin.video.elementum/shows/trakt/trending?nfreload=$INFO[Window(Home).Property(NF.WidgetReload)]",
+                "label": "Trending TV Shows",
+                "path": "plugin://plugin.video.nf.home/?row=trending_tv&rev=$INFO[Window(Home).Property(NF.Home.Rev)]",
                 "icon": "special://skin/extras/icons/film.png",
                 "target": "videos",
                 "guid": "guid-168e89ce",
                 "widget_style": "Poster",
                 "widget_autoscroll": "True"
+            },
+            {
+                "label": "$INFO[Window(Home).Property(NF.Home.Because.TV)]",
+                "path": "plugin://plugin.video.nf.home/?row=because_tv&rev=$INFO[Window(Home).Property(NF.Home.Rev)]",
+                "icon": "special://skin/extras/icons/tv.png",
+                "target": "videos",
+                "guid": "guid-nfh-t-because",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
+            },
+            {
+                "label": "Continue Watching",
+                "path": "plugin://plugin.video.nf.home/?row=continue&type=tv&rev=$INFO[Window(Home).Property(NF.Home.Rev)]",
+                "icon": "special://skin/extras/icons/play.png",
+                "target": "videos",
+                "guid": "guid-nfh-t-cw",
+                "widget_style": "Poster",
+                "widget_autoscroll": "false"
             }
         ],
         "guid": "guid-0a9df9a5",

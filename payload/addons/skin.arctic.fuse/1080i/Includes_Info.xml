@@ -1187,7 +1187,7 @@
                 <param name="is_fhd">[Integer.IsGreater($PARAM[container]ListItem.VideoResolution,720)]</param>
                 <param name="is_hd">[Integer.IsEqual($PARAM[container]ListItem.VideoResolution,720)]</param>
                 <param name="is_sd">[!String.IsEmpty($PARAM[container]ListItem.VideoResolution)]</param>
-                <param name="is_web">[[String.IsEqual($PARAM[container]ListItem.DBType,movie) | String.IsEqual($PARAM[container]ListItem.DBType,episode) | String.IsEqual($PARAM[container]ListItem.DBType,video)] + !String.IsEqual($PARAM[container]ListItem.Property(item.type),person)]</param>
+                <param name="is_web">false</param> <!-- claude 20261130: no WEB pill -->
             </include>
         </definition>
     </include>
@@ -3117,7 +3117,7 @@
 
                 <include content="Info_KodiLogo">
                     <param name="container">$PARAM[container]</param>
-                    <param name="visible">!$PARAM[info_musiccodecs] + !$PARAM[info_codecs] + !$PARAM[info_providers] + !$PARAM[info_watchedepisodes] + !$PARAM[info_playcount] + !$PARAM[info_musicduration]</param>
+                    <param name="visible">false</param> <!-- claude 20261130: no "Master user / Kodi" + Kodi logo footer -->
                 </include>
             </control>
         </definition>
@@ -3272,6 +3272,7 @@
         <param name="titlelabel">$VAR[Label_Title_Container]</param>
         <param name="details_include">Items_Null</param>
         <param name="visible">true</param>
+        <param name="nf_home">false</param>
         <definition>
             <control type="group">
                 <nested />
@@ -3297,6 +3298,7 @@
                     <!-- InfoLine -->
                     <control type="group">
                         <height>40</height>
+                        <visible>!$PARAM[nf_home]</visible>
                         <include>$PARAM[details_include]</include>
                         <include content="Info_Line" condition="!Skin.HasSetting(Info.DisableDetailsLine)">
                             <param name="colordiffuse">$PARAM[colordiffuse]</param>
@@ -3308,8 +3310,55 @@
                         </include>
                     </control>
 
+
+                    <!-- claude 20261130: home hubs (nf_home) = logo, plot (up to 3 lines), one quiet details line -->
+                    <control type="textbox">
+                        <visible>$PARAM[nf_home]</visible>
+                        <width>$PARAM[plotwidth]</width>
+                        <height>122</height> <!-- fixed, so the details line never moves -->
+                        <label>$PARAM[plotlabel]</label>
+                        <aligny>top</aligny>
+                        <textcolor>$PARAM[colordiffuse]_90</textcolor>
+                        <font>font_main_plot</font>
+                    </control>
+                    <control type="group">
+                        <visible>$PARAM[nf_home]</visible>
+                        <height>40</height>
+                    </control>
+                    <control type="group">
+                        <visible>$PARAM[nf_home]</visible>
+                        <height>52</height>
+                        <control type="label">
+                            <width>$PARAM[plotwidth]</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_main_bold</font>
+                            <textcolor>$PARAM[colordiffuse]_90</textcolor>
+                            <visible>!String.IsEmpty($PARAM[container]ListItem.Duration) + !String.IsEqual($PARAM[container]ListItem.Duration(h),0)</visible>
+                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Genre,   ·   ]$INFO[$PARAM[container]ListItem.Duration(h),   ·   ,h ]$INFO[$PARAM[container]ListItem.Duration(mm),,m]$INFO[$PARAM[container]ListItem.EndTime,   ·   Ends ,]</label>
+                        </control>
+                        <control type="label">
+                            <width>$PARAM[plotwidth]</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_main_bold</font>
+                            <textcolor>$PARAM[colordiffuse]_90</textcolor>
+                            <visible>!String.IsEmpty($PARAM[container]ListItem.Duration) + String.IsEqual($PARAM[container]ListItem.Duration(h),0)</visible>
+                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Genre,   ·   ]$INFO[$PARAM[container]ListItem.Duration(mm),   ·   ,m]$INFO[$PARAM[container]ListItem.EndTime,   ·   Ends ,]</label>
+                        </control>
+                        <control type="label">
+                            <width>$PARAM[plotwidth]</width>
+                            <height>52</height>
+                            <aligny>center</aligny>
+                            <font>font_main_bold</font>
+                            <textcolor>$PARAM[colordiffuse]_90</textcolor>
+                            <visible>String.IsEmpty($PARAM[container]ListItem.Duration)</visible>
+                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Genre,   ·   ]</label>
+                        </control>
+                    </control>
+
                     <!-- Textbox -->
-                    <include content="Info_Panel_Textbox">
+                    <include content="Info_Panel_Textbox" condition="!$PARAM[nf_home]">
                         <param name="plotlabel">$PARAM[plotlabel]</param>
                         <param name="plotwidth">$PARAM[plotwidth]</param>
                         <param name="plotheight">$PARAM[plotheight]</param>
@@ -3318,7 +3367,7 @@
                         <param name="container">$PARAM[container]</param>
                     </include>
 
-                    <include content="Info_Ratings" condition="$PARAM[ratings]">
+                    <include content="Info_Ratings" condition="$PARAM[ratings] + !$PARAM[nf_home]">
                         <param name="container">$PARAM[container]</param>
                         <!-- <include content="Object_Top" condition="!Skin.HasSetting(TMDbHelper.EnableCrop)">
                             <param name="top">80</param>

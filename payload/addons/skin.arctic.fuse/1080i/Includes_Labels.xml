@@ -1379,6 +1379,7 @@
         <value>$LOCALIZE[31026]</value>
     </variable>
     <variable name="Label_Header_Main_1106">
+        <value condition="!String.IsEmpty(Window(Home).Property(NF.Genre.Name))">$INFO[Window(Home).Property(NF.Genre.Name)]</value> <!-- claude 20261129: category page title -->
         <!-- <value condition="!Skin.HasSetting(Hub.1106.DisableSubmenu) + !String.IsEmpty(Container(300).ListItem.Label) + !Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),301) + !Integer.IsEqual(Window.Property(Slide.WidgetContainer),300)">$INFO[Container(300).ListItem.Label]</value> -->
         <value condition="!String.IsEmpty(Window.Property(Hub.Header))">$INFO[Window.Property(Hub.Header)]</value>
         <value>$LOCALIZE[31026]</value>
@@ -1515,6 +1516,11 @@
         <value condition="!String.IsEmpty(Container.ListItem.Album)">$INFO[Container.ListItem.Album]$INFO[Container.ListItem.Year, (,)]$VAR[Label_Plot_Widget_Title_Tilde]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Title)">$INFO[Container.ListItem.Title]$INFO[Container.ListItem.Year, (,)]$VAR[Label_Plot_Widget_Title_Tilde]</value>
         <value condition="!String.IsEmpty(Container.ListItem.Label)">$INFO[Container.ListItem.Label]$VAR[Label_Plot_Widget_Title_Tilde]</value>
+    </variable>
+    <!-- claude 20261129: short plot (whole sentences, ~140 chars) from plugin.video.nf.home on the home hubs -->
+    <variable name="Label_NF_Plot_Short">
+        <value condition="!String.IsEmpty(Container.ListItem.Property(nf.shortplot))">$INFO[Container.ListItem.Property(nf.shortplot)]</value>
+        <value>$VAR[Label_Plot_Container]</value>
     </variable>
     <variable name="Label_Plot_Widget">
         <value condition="!String.IsEmpty(Container.ListItem.Property(Artist_Description))">$INFO[Container.ListItem.Property(Artist_Description)]</value>

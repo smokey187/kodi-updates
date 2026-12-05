@@ -622,6 +622,35 @@ def grid_page(src, kind, sid, page, per=2):
                 continue
             have.add(r['id'])
             out.append(item_from_tmdb(kind, r, genres))
+    if out:   # one details call per title: runtime + US rating + clear logo, so nothing loads later on focus
+        meta_p = os.path.join(PROFILE, 'grid_meta.json')
+        meta, now = load_json(meta_p, {}), time.time()
+        key = lambda i: '%s:%d' % (kind, i['id'])
+        need = [i for i in out if now - meta.get(key(i), {}).get('t', 0) > 7 * DAY]
+        if need:
+            # raw answers are large (every image of the title), so keep only the three fields, not the response
+            td = TMDb(os.path.join(PROFILE, 'grid_nocache.json'))
+            extra = 'release_dates,images' if kind == 'movie' else 'images'
+            det = td.many([('%s/%d' % (kind, i['id']), 7 * DAY, {'language': LANG, 'append_to_response': extra,
+                                                                'include_image_language': 'en,null'}) for i in need], workers=12)
+            for i, d in zip(need, det):
+                d, m = d or {}, {'t': now}
+                logos = (d.get('images') or {}).get('logos') or []
+                if logos:
+                    m['logo'] = logos[0]['file_path']
+                if d.get('runtime'):
+                    m['runtime'] = d['runtime'] * 60
+                for rel in (d.get('release_dates') or {}).get('results', []):
+                    if rel.get('iso_3166_1') == 'US':
+                        certs = [x.get('certification') for x in rel.get('release_dates', []) if x.get('certification')]
+                        if certs:
+                            m['mpaa'] = certs[0]
+                meta[key(i)] = m
+            save_json(meta_p, {k: v for k, v in meta.items() if now - v.get('t', 0) < 30 * DAY})
+        for it in out:
+            for f in ('logo', 'runtime', 'mpaa'):
+                if f in meta.get(key(it), {}):
+                    it[f] = meta[key(it)][f]
     return out, page * per < min(total, 500)
 
 

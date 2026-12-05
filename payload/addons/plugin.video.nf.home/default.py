@@ -115,6 +115,8 @@ def make_item(it, dismiss_key=None):
         li.setProperty('nf.remaining', '%d min left' % max(1, int((it['total'] - it['pos']) / 60)))
     elif it.get('runtime'):
         tag.setDuration(int(it['runtime']))
+    if it.get('mpaa'):
+        tag.setMpaa('Rated ' + it['mpaa'])
     art = {}
     if it.get('poster'):
         art['poster'] = img(it['poster'], 'w500')
@@ -259,6 +261,8 @@ def grid(src, kind, sid, page, name):
     xbmcplugin.setContent(HANDLE, 'movies' if kind == 'movie' else 'tvshows')
     xbmcplugin.addDirectoryItems(HANDLE, out, len(out))
     xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
+    if more:   # warm the cache for the next page while this one is on screen
+        xbmc.executebuiltin('RunPlugin(%s?prefetch=%s&type=%s&id=%s&page=%d)' % (BASE, src, kind, sid, page + 1))
 
 
 def root():
@@ -310,6 +314,9 @@ elif action == 'help':
     xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
 elif action == 'rebuild':
     xbmc.executebuiltin('NotifyAll(%s,rebuild)' % 'plugin.video.nf.home')
+elif ARGS.get('prefetch'):   # background warm-up of the next grid page (started by grid())
+    from lib import grid_page
+    grid_page(ARGS['prefetch'], ARGS.get('type', 'movie'), ARGS.get('id', ''), int(ARGS.get('page', '2') or 2))
 elif ARGS.get('grid'):
     grid(ARGS['grid'], ARGS.get('type', 'movie'), ARGS.get('id', ''), int(ARGS.get('page', '1') or 1), ARGS.get('name', ''))
 elif ARGS.get('row'):

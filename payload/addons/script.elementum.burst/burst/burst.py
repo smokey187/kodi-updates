@@ -272,7 +272,7 @@ def search(payload, method="general"):
         filtered_results = safe
     if method in ('movie', 'episode', 'anime'):
         _uhd = _re2.compile(r'2160p|\b4k\b|\buhd\b', _re2.I)
-        cap = 6.0e9 if method == 'movie' else 2.5e9
+        cap = 10.0e9 if method == 'movie' else 2.5e9  # claude 20261202: movie 4K cap 6 -> 10 GB
         SEEDS_4K = 25
 
         def _keep(r):
@@ -286,6 +286,24 @@ def search(payload, method="general"):
         log.info("4K rule (%s, <= %.1f GB, >= %d seeds): %d of %d results kept" % (method, cap / 1e9, SEEDS_4K, len(kept), len(filtered_results)))
         if kept:
             filtered_results = kept
+
+    # claude 20261202: wrong-movie guard. Title searches (YTS) can return another film with a similar name
+    # (e.g. "Digger (2026)" -> "Diggers (2006)"). For movies, drop a result whose name has years but none
+    # within +-1 of the movie's year. Names without a year are kept. If nothing is left, return nothing.
+    if method == 'movie':
+        try:
+            _y = int(payload.get('year') or 0)
+        except (TypeError, ValueError):
+            _y = 0
+        if _y > 1900:
+            import re as _re3
+            _yr = _re3.compile(r'(?<!\d)(?:19|20)\d\d(?!\d)')
+            def _year_ok(r):
+                ys = [int(x) for x in _yr.findall(r.get('name') or '')]
+                return not ys or any(abs(x - _y) <= 1 for x in ys)
+            _before = len(filtered_results)
+            filtered_results = [r for r in filtered_results if _year_ok(r)]
+            log.info("Year filter (%d +-1): %d of %d results kept" % (_y, len(filtered_results), _before))
 
     log.debug("all filtered_results of %d: %s" % (len(filtered_results), repr(filtered_results)))
 

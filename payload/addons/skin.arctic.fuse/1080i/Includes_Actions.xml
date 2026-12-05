@@ -637,7 +637,7 @@
     <include name="Action_View_Movement_OnDown">
         <param name="condition">true</param>
         <definition>
-            <ondown condition="String.IsEqual(Container.PluginName,plugin.video.elementum)">SetFocus(9805)</ondown>
+            <ondown condition="String.IsEqual(Container.PluginName,plugin.video.elementum) | String.IsEqual(Container.PluginName,plugin.video.nf.home)">SetFocus(9805)</ondown>
             <!-- Explore -->
             <ondown condition="$PARAM[condition] + !String.IsEqual(Container.PluginName,plugin.video.elementum) + Skin.String(Navigation.Global.OnDown,Explore)">SetFocus(67)</ondown>
 

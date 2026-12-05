@@ -221,7 +221,7 @@
             <visible>$EXP[Exp_FurnitureFooter_Left_IsVisible]</visible>
             <visible>!Skin.String(Furniture.BottomLeft.Enable,Library)</visible>
             <visible>!Skin.String(Furniture.BottomLeft.Enable,Always)</visible>
-            <visible>!String.IsEqual(Container.PluginName,plugin.video.elementum)</visible>
+            <visible>!String.IsEqual(Container.PluginName,plugin.video.elementum) + !String.IsEqual(Container.PluginName,plugin.video.nf.home)</visible>
             <animation effect="fade" start="100" end="30" condition="true">Conditional</animation>
             <control type="group">
                 <height>35</height>
@@ -336,7 +336,7 @@
                 <visible>!Window.IsVisible(1171)</visible>
                 <control type="group">
                     <visible>[[Container.Scrolling + $EXP[Exp_FurnitureFooter_Left_IsVisible]] | !String.IsEmpty(Window.Property(MediaFilterBase)) | !String.IsEmpty(Window.Property(MediaFilterWall))]</visible>
-                    <visible>!String.IsEqual(Container.PluginName,plugin.video.elementum)</visible>
+                    <visible>!String.IsEqual(Container.PluginName,plugin.video.elementum) + !String.IsEqual(Container.PluginName,plugin.video.nf.home)</visible>
                     <animation effect="fade" start="0" end="100" delay="400" time="1" reversible="true">Visible</animation>
                     <animation effect="fade" start="100" end="0" delay="400" time="1" reversible="false">Hidden</animation>
                     <height>40</height>
@@ -470,7 +470,7 @@
                 <texturenofocus colordiffuse="33FFFFFF">common/circle.png</texturenofocus>
                 <texturefocus colordiffuse="FFFF1493">common/circle.png</texturefocus>
                 <onclick>ActivateWindow(Home)</onclick>
-                <visible>String.StartsWith(Container.FolderPath,plugin://plugin.video.elementum)</visible>
+                <visible>String.StartsWith(Container.FolderPath,plugin://plugin.video.elementum) | String.StartsWith(Container.FolderPath,plugin://plugin.video.nf.home)</visible>
                 <onup condition="Control.IsVisible(50)">SetFocus(50)</onup>
                 <onup condition="Control.IsVisible(51)">SetFocus(51)</onup>
                 <onup condition="Control.IsVisible(52)">SetFocus(52)</onup>
@@ -499,7 +499,7 @@
                 <height>60</height>
                 <aspectratio>keep</aspectratio>
                 <texture colordiffuse="FFFFFFFF">special://skin/extras/icons/house.png</texture>
-                <visible>String.StartsWith(Container.FolderPath,plugin://plugin.video.elementum)</visible>
+                <visible>String.StartsWith(Container.FolderPath,plugin://plugin.video.elementum) | String.StartsWith(Container.FolderPath,plugin://plugin.video.nf.home)</visible>
                 <animation effect="fade" start="100" end="70" condition="!Control.HasFocus(9805)">Conditional</animation>
             </control>
 

@@ -347,3 +347,99 @@ https://kanal75xto-llhls.akamaized.net/live/Data/atg-kanal-15-02a-rr/HLS-Legacy-
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:mimetype=application/vnd.apple.mpegurl
 https://the-pet-collective-international-se.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="5SPORT.HD.il" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Sport_5_v2.png",Sport 5
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="5GOLD.il" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Gold_v2.png",Sport 5 Gold
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_gold/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="5LIVE.HD.il" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Live_v2.png",Sport 5 Live
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_live/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="5Max.il@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Max_v2.png",Sport 5 Max
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_max/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="5PLUS.HD.il" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Plus_v2.png",Sport 5 Plus
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_plus/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="5STARS.il" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Stars_v2.png",Sport 5 Stars
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_starz/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="5SPORT.HD.il" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Sport_5_4K_v2.png",Sport 5 4K
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/sport_5_4k_avc/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="ONE2.HD.il" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/ONE_2_v2.png",ONE 2
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://r.il.cdn-redge.media/livehls/oil/freetv/live/one_2/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="FIFAPlus.uk@English" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/FIFA_v2.png",FIFA+
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="ESPN8.The.Ocho.us2" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/ESPN8_The_Ocho_v2.png",ESPN8: The Ocho
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://d3b6q2ou5kp8ke.cloudfront.net/ESPNTheOcho.m3u8
+#EXTINF:-1 tvg-id="NBC.Sports.Now.us2" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/NBC_Sports_NOW_v2.png",NBC Sports NOW
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://d4whmvwm0rdvi.cloudfront.net/10007/99993008/hls/master.m3u8?ads.xumo_channelId=99993008
+#EXTINF:-1 tvg-id="PGATour.us@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/PGA_Tour_v2.png",PGA Tour
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-id="RallyTV.us@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Rally_TV_v2.png",Rally TV
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8
+#EXTINF:-1 tvg-id="ACC.Digital.Network.us2" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/ACC_Digital_Network_v2.png",ACC Digital Network
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://raycom-accdn-firetv.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="Pac12Insider.us@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Pac_12_Insider_v2.png",Pac-12 Insider
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://pac12-firetv.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="SportsGrid.us2" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/SportsGrid_v2.png",SportsGrid
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://sportsgrid-tribal.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="FloHockey.us@HD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/FloHockey_v2.png",FloHockey
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://amg02278-amg02278c2-flosports-worldwide-9916.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="FloRacing.us@HD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/FloRacing_v2.png",FloRacing
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="RacerSelect.us@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Racer_Select_v2.png",Racer Select
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="MonsterJam.us@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Monster_Jam_v2.png",Monster Jam
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://wurlspacemob.global.transmit.live/hls/6791101f0b2848c81efe74d7/v1/answermedia_monsterjam_1/vizio_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-id="StrongmanChampionsLeague.uk@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Strongman_Champions_League_v2.png",Strongman Champions League
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://rightsboosterltd-scl-1-us.xumo.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="SwerveCombat.us@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Swerve_Combat_v2.png",Swerve Combat
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://linear-253.frequency.stream/mt/roku/253/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-id="FITE247.us@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/FITE_24_7_v2.png",FITE 24/7
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8
+#EXTINF:-1 tvg-id="Unbeaten.us@SD" tvg-logo="/storage/.kodi/userdata/addon_data/pvr.iptvsimple/logos/Unbeaten_v2.png",Unbeaten
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:mimetype=application/vnd.apple.mpegurl
+https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8

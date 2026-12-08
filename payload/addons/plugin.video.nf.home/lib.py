@@ -18,8 +18,8 @@ HOME = xbmcgui.Window(10000)
 DAY = 86400
 ROW_MAX = 25
 
-RX_MOVIE = re.compile(r'elementum/(?:library/play/)?movie/(\d+)')
-RX_EP = re.compile(r'elementum/(?:library/play/)?show/(\d+)/season/(\d+)/episode/(\d+)')
+RX_MOVIE = re.compile(r'(?:elementum/(?:library/play/)?movie/|nf\.home/\?play=movie&id=)(\d+)')  # claude 20261208: + nf.home fast Play
+RX_EP = re.compile(r'(?:elementum/(?:library/play/)?show/|nf\.home/\?play=episode&id=)(\d+)(?:/season/|&s=)(\d+)(?:/episode/|&e=)(\d+)')
 RX_SHOW = re.compile(r'/show/(\d+)')
 
 
@@ -153,7 +153,7 @@ def history():
     rows = con.execute(
         "SELECT f.strFilename, f.playCount, f.lastPlayed, b.timeInSeconds, b.totalTimeInSeconds FROM files f "
         "LEFT JOIN bookmark b ON b.idFile=f.idFile AND b.type=1 "
-        "WHERE f.strFilename LIKE 'plugin://plugin.video.elementum/%' AND f.lastPlayed IS NOT NULL").fetchall()
+        "WHERE (f.strFilename LIKE 'plugin://plugin.video.elementum/%' OR f.strFilename LIKE 'plugin://plugin.video.nf.home/?play=%') AND f.lastPlayed IS NOT NULL").fetchall()
     con.close()
     recs = {}
     for path, pc, last, pos, total in rows:

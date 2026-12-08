@@ -1,0 +1,14 @@
+<!-- claude 20261208: Back during full-screen video asks before leaving (plugin.video.nf.home exitask.py) -->
+<keymap>
+  <FullscreenVideo>
+    <keyboard>
+      <backspace>RunScript(special://home/addons/plugin.video.nf.home/exitask.py)</backspace>
+      <escape>RunScript(special://home/addons/plugin.video.nf.home/exitask.py)</escape>
+      <browser_back>RunScript(special://home/addons/plugin.video.nf.home/exitask.py)</browser_back>
+    </keyboard>
+    <remote>
+      <back>RunScript(special://home/addons/plugin.video.nf.home/exitask.py)</back>
+      <stop>RunScript(special://home/addons/plugin.video.nf.home/exitask.py,stop)</stop>
+    </remote>
+  </FullscreenVideo>
+</keymap>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- claude 20261208: poster cover shown the moment Play is pressed (same look as Elementum's nf_loading.xml),
+     until video plays. NF.Cover is set by the Play button / nf.home fast play and cleared by nf.home service.py. -->
+<window type="dialog" id="1193">
+    <visible>!String.IsEmpty(Window(Home).Property(NF.Cover)) + !Player.HasVideo</visible>
+    <zorder>2</zorder>
+    <onunload>ClearProperty(NF.Cover,home)</onunload>
+    <animation effect="fade" start="0" end="100" time="200">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
+    <controls>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="FF000000">common/white.png</texture>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <aspectratio>scale</aspectratio>
+            <texture background="true">$INFO[Window(Home).Property(NF.Load.fanart)]</texture>
+            <animation effect="zoom" start="100" end="106" center="auto" time="20000" tween="linear">WindowOpen</animation>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>1920</width><height>1080</height>
+            <texture colordiffuse="8C000000">common/white.png</texture>
+        </control>
+        <control type="image">
+            <centerleft>50%</centerleft><centertop>45%</centertop>
+            <width>760</width><height>300</height>
+            <aspectratio>keep</aspectratio>
+            <texture background="true">$INFO[Window(Home).Property(NF.Load.clearlogo)]</texture>
+            <visible>!String.IsEmpty(Window(Home).Property(NF.Load.clearlogo))</visible>
+        </control>
+        <control type="label">
+            <centerleft>50%</centerleft><top>556</top>
+            <width>1400</width><height>90</height>
+            <align>center</align><aligny>center</aligny>
+            <font>font_head_bold</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <label>$INFO[Window(Home).Property(NF.Load.title)]</label>
+            <visible>String.IsEmpty(Window(Home).Property(NF.Load.clearlogo))</visible>
+        </control>
+        <control type="label">
+            <centerleft>50%</centerleft><top>656</top>
+            <width>800</width><height>40</height>
+            <align>center</align>
+            <font>font_mini</font>
+            <textcolor>B3FFFFFF</textcolor>
+            <label>$INFO[Window(Home).Property(NF.Load.year)]</label>
+        </control>
+        <control type="group">
+            <centerleft>50%</centerleft><top>712</top>
+            <width>420</width><height>4</height>
+            <control type="image">
+                <width>420</width><height>4</height>
+                <texture colordiffuse="33FFFFFF">common/white.png</texture>
+            </control>
+        </control>
+        <control type="label">
+            <centerleft>50%</centerleft><top>732</top>
+            <width>600</width><height>40</height>
+            <align>center</align>
+            <font>font_mini</font>
+            <textcolor>99FFFFFF</textcolor>
+            <label>Loading</label>
+        </control>
+    </controls>
+</window>

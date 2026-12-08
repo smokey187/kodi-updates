@@ -95,6 +95,15 @@
                 <label>Paused</label>
                 <visible>!Window.IsActive(videoosd)</visible>
             </control>
+            <!-- claude 20261208: what is playing (resolution, HDR, audio, size) -->
+            <control type="label">
+                <right>96</right><top>124</top><width>900</width><height>40</height>
+                <align>right</align>
+                <font>font_mini_bold</font>
+                <textcolor>99FFFFFF</textcolor>
+                <label>$VAR[NF_Pause_Quality]</label>
+                <visible>!Window.IsActive(videoosd)</visible>
+            </control>
         </control>
         <!-- NF minimal seek bar (video, OSD closed) - same geometry as VideoOSD -->
         <control type="group">

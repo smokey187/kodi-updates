@@ -911,10 +911,14 @@
                 <onclick>SetProperty(NF.Load.title,$ESCINFO[ListItem.Title],home)</onclick>
                 <onclick>SetProperty(NF.Load.year,$ESCINFO[ListItem.Year],home)</onclick>
                 <onclick>SetProperty(NF.Load.time,$INFO[System.Time(hh:mm:ss)],home)</onclick>
+                <onclick>SetProperty(NF.Cover,1,home)</onclick>
                 <onclick condition="!Window.ISVisible(1190) + [$EXP[Exp_IsFolder] | !ListItem.IsResumable]">SendClick(8)</onclick>
                 <!-- claude 20261115: one decision - resume where you stopped, no "Resume from / Play from beginning" menu -->
-                <onclick condition="!Window.ISVisible(1190) + !$EXP[Exp_IsFolder] + ListItem.IsResumable">PlayMedia($ESCINFO[ListItem.FilenameAndPath],resume)</onclick>
-                <onclick condition="!Window.ISVisible(1190) + !$EXP[Exp_IsFolder] + ListItem.IsResumable">Dialog.Close(movieinformation)</onclick>
+                <onclick condition="!Window.ISVisible(1190) + !$EXP[Exp_IsFolder] + ListItem.IsResumable + !String.StartsWith(ListItem.FilenameAndPath,plugin://plugin.video.nf.home/)">PlayMedia($ESCINFO[ListItem.FilenameAndPath],resume)</onclick>
+                <onclick condition="!Window.ISVisible(1190) + !$EXP[Exp_IsFolder] + ListItem.IsResumable + !String.StartsWith(ListItem.FilenameAndPath,plugin://plugin.video.nf.home/)">Dialog.Close(movieinformation)</onclick>
+                <!-- claude 20261208: nf.home asks Resume / Start over itself at the click -->
+                <onclick condition="!Window.ISVisible(1190) + !$EXP[Exp_IsFolder] + ListItem.IsResumable + String.StartsWith(ListItem.FilenameAndPath,plugin://plugin.video.nf.home/)">PlayMedia($ESCINFO[ListItem.FilenameAndPath])</onclick>
+                <onclick condition="!Window.ISVisible(1190) + !$EXP[Exp_IsFolder] + ListItem.IsResumable + String.StartsWith(ListItem.FilenameAndPath,plugin://plugin.video.nf.home/)">Dialog.Close(movieinformation)</onclick>
                 <onclick condition="Window.ISVisible(1190) + !$EXP[Exp_IsFolder]">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,"playmedia=$INFO[ListItem.FilenameAndPath]")</onclick>
                 <onclick condition="Window.ISVisible(1190) + $EXP[Exp_IsFolder]">RunScript(plugin.video.themoviedb.helper,close_dialog=1190,"call_path=$INFO[ListItem.FilenameAndPath]")</onclick>
                 <onfocus>ClearProperty(DetailsView)</onfocus>

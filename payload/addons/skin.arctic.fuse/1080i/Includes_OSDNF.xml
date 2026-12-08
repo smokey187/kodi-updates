@@ -72,6 +72,27 @@
             <value condition="Control.HasFocus(9113)">FF141414</value>
             <value>E6FFFFFF</value>
         </variable>
+        <!-- claude 20261208: pause screen quality line -->
+        <variable name="NF_Pause_Res">
+            <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K)">4K</value>
+            <value condition="!String.IsEmpty(VideoPlayer.VideoResolution)">$INFO[VideoPlayer.VideoResolution]p</value>
+        </variable>
+        <variable name="NF_Pause_Hdr">
+            <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">  ·  Dolby Vision</value>
+            <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">  ·  HDR10</value>
+            <value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">  ·  HLG</value>
+        </variable>
+        <variable name="NF_Pause_Audio">
+            <value condition="String.IsEqual(VideoPlayer.AudioLanguage,eng)">  ·  English</value>
+            <value condition="!String.IsEmpty(VideoPlayer.AudioLanguage)">  ·  Audio $INFO[VideoPlayer.AudioLanguage]</value>
+        </variable>
+        <variable name="NF_Pause_Quality">
+            <value>$VAR[NF_Pause_Res]$VAR[NF_Pause_Hdr]$VAR[NF_Pause_Audio]$INFO[VideoPlayer.AudioChannels, ,ch]$INFO[Window(Home).Property(NF.SourceSize),  ·  ,]</value>
+        </variable>
+        <variable name="OSDNF_BtnColor_9116">
+            <value condition="Control.HasFocus(9116)">FF141414</value>
+            <value>E6FFFFFF</value>
+        </variable>
         <variable name="OSDNF_BtnColor_9114">
             <value condition="Control.HasFocus(9114)">FF141414</value>
             <value>E6FFFFFF</value>

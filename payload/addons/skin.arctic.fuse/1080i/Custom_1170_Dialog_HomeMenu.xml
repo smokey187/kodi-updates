@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Options side menu, minimal style B v2 (claude 20261208). Original: Custom_1170_Dialog_HomeMenu.xml.bak-20261208-minimal -->
+<window type="dialog" id="1170">
+    <defaultcontrol always="true">8000</defaultcontrol>
+    <onload>Dialog.Close(1171)</onload>
+    <onload>Dialog.Close(1172)</onload>
+    <include>Action_ButtonMenu_Onload</include>
+    <controls>
+        <control type="group">
+            <animation effect="slide" start="760,0" end="0,0" time="260" tween="cubic" easing="out">WindowOpen</animation>
+            <animation effect="slide" start="0,0" end="760,0" time="200" tween="cubic" easing="in">WindowClose</animation>
+            <control type="image">
+                <left>1020</left><top>0</top><width>200</width><height>1080</height>
+                <texture colordiffuse="CC000000" flipx="true">common/dim-side.png</texture>
+            </control>
+            <control type="image">
+                <left>1220</left><top>0</top><width>700</width><height>1080</height>
+                <texture colordiffuse="FF121212">common/white.png</texture>
+            </control>
+            <control type="image">
+                <left>1220</left><top>0</top><width>700</width><height>1080</height>
+                <texture colordiffuse="FF121212">common/white.png</texture>
+            </control>
+            <control type="label">
+                <left>1290</left><top>80</top><width>570</width><height>60</height>
+                <font>font_main_black</font><textcolor>FFFFFFFF</textcolor>
+                <label>$LOCALIZE[33063]</label>
+            </control>
+            <control type="label">
+                <left>1290</left><top>134</top><width>570</width><height>40</height>
+                <font>font_mini</font><textcolor>80FFFFFF</textcolor>
+                <label>$INFO[System.Time]$INFO[Weather.Temperature,  ·  ]$INFO[Weather.Conditions, ]</label>
+            </control>
+            <control type="list" id="8000">
+                <left>1220</left><top>210</top><width>700</width><height>320</height>
+                <orientation>vertical</orientation>
+                <scrolltime tween="quadratic">200</scrolltime>
+                <onup>noop</onup><ondown>8100</ondown>
+                <onleft>Close</onleft><onright>noop</onright><oninfo>Close</oninfo>
+                <itemlayout height="80" width="700">
+                    <control type="image">
+                        <left>70</left><top>22</top><width>36</width><height>36</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="66FFFFFF">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>0</top><width>500</width><height>80</height>
+                        <aligny>center</aligny><font>font_main</font><textcolor>B3FFFFFF</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="80" width="700">
+                    <control type="image">
+                        <left>30</left><top>4</top><width>640</width><height>72</height>
+                        <texture colordiffuse="14FFFFFF" border="12">common/box.png</texture>
+                        <visible>Control.HasFocus(8000)</visible>
+                    </control>
+                    <control type="image">
+                        <left>30</left><top>18</top><width>5</width><height>44</height>
+                        <texture colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
+                        <visible>Control.HasFocus(8000)</visible>
+                    </control>
+                    <control type="image">
+                        <left>70</left><top>22</top><width>36</width><height>36</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="66FFFFFF">$INFO[ListItem.Icon]</texture>
+                        <visible>!Control.HasFocus(8000)</visible>
+                    </control>
+                    <control type="image">
+                        <left>70</left><top>22</top><width>36</width><height>36</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture>
+                        <visible>Control.HasFocus(8000)</visible>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>0</top><width>500</width><height>80</height>
+                        <aligny>center</aligny><font>font_main</font><textcolor>B3FFFFFF</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!Control.HasFocus(8000)</visible>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>0</top><width>500</width><height>80</height>
+                        <aligny>center</aligny><font>font_main_bold</font><textcolor>FFFFFFFF</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>Control.HasFocus(8000)</visible>
+                    </control>
+                </focusedlayout>
+                <content><include>skinvariables-powermainmenu-staticitems</include></content>
+            </control>
+            <control type="image">
+                <left>1290</left><top>554</top><width>560</width><height>1</height>
+                <texture colordiffuse="1AFFFFFF">common/white.png</texture>
+            </control>
+            <control type="list" id="8100">
+                <left>1220</left><top>578</top><width>700</width><height>240</height>
+                <orientation>vertical</orientation>
+                <scrolltime tween="quadratic">200</scrolltime>
+                <onup>8000</onup><ondown>noop</ondown>
+                <onleft>Close</onleft><onright>noop</onright><oninfo>Close</oninfo>
+                <itemlayout height="80" width="700">
+                    <control type="image">
+                        <left>70</left><top>22</top><width>36</width><height>36</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="66FFFFFF">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>0</top><width>500</width><height>80</height>
+                        <aligny>center</aligny><font>font_main</font><textcolor>B3FFFFFF</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="80" width="700">
+                    <control type="image">
+                        <left>30</left><top>4</top><width>640</width><height>72</height>
+                        <texture colordiffuse="14FFFFFF" border="12">common/box.png</texture>
+                        <visible>Control.HasFocus(8100)</visible>
+                    </control>
+                    <control type="image">
+                        <left>30</left><top>18</top><width>5</width><height>44</height>
+                        <texture colordiffuse="$VAR[ColorHighlight]">common/white.png</texture>
+                        <visible>Control.HasFocus(8100)</visible>
+                    </control>
+                    <control type="image">
+                        <left>70</left><top>22</top><width>36</width><height>36</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="66FFFFFF">$INFO[ListItem.Icon]</texture>
+                        <visible>!Control.HasFocus(8100)</visible>
+                    </control>
+                    <control type="image">
+                        <left>70</left><top>22</top><width>36</width><height>36</height><aspectratio>keep</aspectratio>
+                        <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture>
+                        <visible>Control.HasFocus(8100)</visible>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>0</top><width>500</width><height>80</height>
+                        <aligny>center</aligny><font>font_main</font><textcolor>B3FFFFFF</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!Control.HasFocus(8100)</visible>
+                    </control>
+                    <control type="label">
+                        <left>132</left><top>0</top><width>500</width><height>80</height>
+                        <aligny>center</aligny><font>font_main_bold</font><textcolor>FFFFFFFF</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>Control.HasFocus(8100)</visible>
+                    </control>
+                </focusedlayout>
+                <content><include>skinvariables-options-tray-staticitems</include></content>
+            </control>
+        </control>
+    </controls>
+</window>

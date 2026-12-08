@@ -19,6 +19,21 @@
    "id": "stream-1",
    "script": "actions/stream-1.sh",
    "sha256": "82042c8eaa76e45d62d80c74bd2d9df75067a01e99cf929bc1e8f23db7d4441e"
+  },
+  {
+   "id": "links-1",
+   "script": "actions/links-1.sh",
+   "sha256": "eafd4211ba9d080550798512fcac09fa0e5943fde50ae87c1c5ba854b25b6f68"
+  },
+  {
+   "id": "renumber-3",
+   "script": "actions/renumber-3.sh",
+   "sha256": "cd809f165d437791b2b651edcace12499e65c65c87ae343f64b6fc1f8a8e73a7"
+  },
+  {
+   "id": "stream-2",
+   "script": "actions/stream-2.sh",
+   "sha256": "0fd4c516e69b4ff981396a6cd2414146a82cb155b24eccab6af6a697563383a0"
   }
  ],
  "enable": [
@@ -32,19 +47,27 @@
   "service.subs.multilang"
  ],
  "files": {
+  "addons/plugin.video.elementum/resources/settings.xml": {
+   "sha256": "234f497297a4585c41a2d384daa10f6d511d43a1ac747bf98727c57ced9c7884",
+   "size": 41086
+  },
   "addons/plugin.video.elementum/resources/site-packages/elementum/navigation.py": {
    "sha256": "fba5be1d147f7b9ba1e5aab0917eaae633a10f96b6f2ec1b4a98a266fd2790d3",
    "size": 25847
   },
   "addons/plugin.video.elementum/resources/site-packages/elementum/nf_loading.py": {
-   "sha256": "cd045a11078c2413aabbd84010e664d0b4297584f712d2bc2829bef36b27e3cc",
-   "size": 8838
+   "sha256": "2e98fd24e1874a860c553ee9b0d83f5e29f21463cafbab7d340a46b215b8b76c",
+   "size": 9082
   },
   "addons/plugin.video.elementum/resources/site-packages/elementum/rpc.py": {
    "sha256": "25a905955c9847e220e7e2e2988221ebbeadddd913f3b5b7238ce335f397d4c7",
    "size": 23446
   },
   "addons/plugin.video.elementum/resources/skins/Default/1080i/nf_loading.xml": {
+   "sha256": "32f8996df09a27953ddec6b00d0a171b9ff1018313a7da5d8048be1fde75f5e6",
+   "size": 3405
+  },
+  "addons/plugin.video.elementum/resources/skins/NF/1080i/nf_loading.xml": {
    "sha256": "32f8996df09a27953ddec6b00d0a171b9ff1018313a7da5d8048be1fde75f5e6",
    "size": 3405
   },
@@ -69,12 +92,16 @@
    "size": 40
   },
   "addons/plugin.video.nf.home/default.py": {
-   "sha256": "aa770c2e7f78b496b6e5ee3fd33bdecb22daa96fe5600348172fd34ffa00b82f",
-   "size": 14929
+   "sha256": "1e2097b2368b9d004bef87a2960c1f6e2798135e06ad167b47a4b1633a32b22b",
+   "size": 18938
+  },
+  "addons/plugin.video.nf.home/exitask.py": {
+   "sha256": "7f47f4e534cb5fef5b2bdb27652f187b5a1366128d26eae32d1ac1e89ecf98c7",
+   "size": 1575
   },
   "addons/plugin.video.nf.home/lib.py": {
-   "sha256": "1ad3cc2d92f4af8112359d450ac62a237c61146de6e4700afcd6c2560b30bb33",
-   "size": 32437
+   "sha256": "264c1b2e0ac79db1082fe0c58274bffb1bc2c2d0d3218fa559c2e1138baf9c21",
+   "size": 32619
   },
   "addons/plugin.video.nf.home/resources/genres/10402.png": {
    "sha256": "1618927a8f5481d17f3add556656c84385aa80fee1d4d38b36fd003d7a53eb65",
@@ -176,9 +203,25 @@
    "sha256": "07576b70c996c61055d8e914d3ef68cecab5a066c459adca077d3934e3cb26d3",
    "size": 10816
   },
+  "addons/plugin.video.nf.home/resources/skins/Default/1080i/nf_exit.xml": {
+   "sha256": "34950b9bfad3b24692553566de573e50e132e6c9fbf848f9c958ae43174bc582",
+   "size": 2800
+  },
+  "addons/plugin.video.nf.home/resources/skins/Default/1080i/nf_sources.xml": {
+   "sha256": "40601a04fa443d0e728d26a72aa4a8c840cf59f6ef6a48d6fd81aa940c717cea",
+   "size": 8774
+  },
   "addons/plugin.video.nf.home/service.py": {
-   "sha256": "ffec4865a7febc8a6ee471a3855d58df4b2f33227b9ff7f83f366a6e8dfd3215",
-   "size": 2783
+   "sha256": "a17025ac9eb1235dc929723cb6f7e31eacf4f32f1375946d7ec00d6f2a002123",
+   "size": 16930
+  },
+  "addons/plugin.video.nf.home/sources.py": {
+   "sha256": "d20bc10e651477bb80d1c324fe6bf100e45a7f9c0a9d7d1e788530790284721c",
+   "size": 8912
+  },
+  "addons/plugin.video.nf.home/switch.py": {
+   "sha256": "b244e43807ff80ba2d8a43d65cf0909989e9f5bf9a27eda128e86f5c36609fcf",
+   "size": 7895
   },
   "addons/plugin.video.themoviedb.helper/resources/service.py": {
    "sha256": "98379e8363aae62a089c20726dc6cfde487b91159516224b9105026266f8d148",
@@ -312,6 +355,10 @@
    "sha256": "2bc56b3504ef7233c8081810d403e7478a24b4a3058bc26ba46ada0878b55cac",
    "size": 53006
   },
+  "addons/script.elementum.burst/resources/settings.xml": {
+   "sha256": "598538f35339d865c31635f9524273dd59f1e13f8a06f438edeaecb18e238860",
+   "size": 43264
+  },
   "addons/script.trakt/default.py": {
    "sha256": "fe8244e489c07738ba0888289ea7949764214c0e05aeb9200c39b74bd92fbce8",
    "size": 1303
@@ -416,9 +463,21 @@
    "sha256": "36aa4fc6eb7f735df4b8da15b46ced2ef0d1e85a18cc277047cdb6bb5f69216c",
    "size": 11421
   },
+  "addons/skin.arctic.fuse/1080i/Custom_1170_Dialog_HomeMenu.xml": {
+   "sha256": "50108f324fb8cde9dffe74946c5157e8345e8727c8f624e2da0130c205836744",
+   "size": 9031
+  },
+  "addons/skin.arctic.fuse/1080i/Custom_1193_NFCover.xml": {
+   "sha256": "57f8107c8d5b7efb7d1410895fc594d41b2bc72055630d3a75e6cb91843aa819",
+   "size": 3307
+  },
   "addons/skin.arctic.fuse/1080i/Custom_1198_Window_Startup.xml": {
    "sha256": "fc92516640ac24f6ca1017c5fff8c02ec83a48ca7be597c06f060a7adcdcd825",
    "size": 10940
+  },
+  "addons/skin.arctic.fuse/1080i/DialogBusy.xml": {
+   "sha256": "14753befecae6d226c59b86b87f52b018080aa1be1eb56c84ad8371a99b2e788",
+   "size": 1154
   },
   "addons/skin.arctic.fuse/1080i/DialogContextMenu.xml": {
    "sha256": "7d48bf40f689ab719e5d696586446de356a279a5873699653225c3a441b9ef45",
@@ -433,8 +492,8 @@
    "size": 9486
   },
   "addons/skin.arctic.fuse/1080i/DialogSeekBar.xml": {
-   "sha256": "36db79dc145ca3193ed52f9eb800c413eeb8fe47746d5136001d2ada288afdcd",
-   "size": 9594
+   "sha256": "0bf6cfd5e076962f83a70cda1159f5c2bc5986e1b236755645fdfbeb913d88e3",
+   "size": 10067
   },
   "addons/skin.arctic.fuse/1080i/DialogVideoInfo.xml": {
    "sha256": "3600d7b932a4617000a25eac035fa28188e567171d6f8585a648ae285b98d207",
@@ -497,8 +556,8 @@
    "size": 186350
   },
   "addons/skin.arctic.fuse/1080i/Includes_Items.xml": {
-   "sha256": "1afdd33719340e011507e3b37aea39eeb8d20aacb2b092355b0f9d3e59760ebd",
-   "size": 125134
+   "sha256": "96227b4a7fe701097a6ffb8dba10ec1acd4caab5b1e7040d0ccb4890d7849b5a",
+   "size": 125912
   },
   "addons/skin.arctic.fuse/1080i/Includes_Labels.xml": {
    "sha256": "47dab7d9e53f65ee1c28954663d73049fe4c730b464a642859efa0471cbac820",
@@ -517,8 +576,8 @@
    "size": 86307
   },
   "addons/skin.arctic.fuse/1080i/Includes_OSDNF.xml": {
-   "sha256": "c21a647d32c6147dd9ace319adf2c73b3c0812be9cfc60e557024b3ce3a07386",
-   "size": 12545
+   "sha256": "5e5a0a51172192fadfb54ce24820c93ed003f2a4e9eb54598e12d03289e0f03c",
+   "size": 13915
   },
   "addons/skin.arctic.fuse/1080i/Includes_Objects.xml": {
    "sha256": "548432173159a8f9ad51eacefbbe47c7cdc6b28a5c7e417aa43f2cba61ca564a",
@@ -565,8 +624,8 @@
    "size": 4625
   },
   "addons/skin.arctic.fuse/1080i/VideoOSD.xml": {
-   "sha256": "bf092b0035c1045c51eaf802125d83c939d818e1111b0ddceaed2832d2819163",
-   "size": 43047
+   "sha256": "51a3d19d1cb1670c47e48cdd994de11445a18ed1116dbf015e9c3bedf8b0ffd8",
+   "size": 46075
   },
   "addons/skin.arctic.fuse/1080i/script-skinvariables-generator-includes--kodiprofile-8c34d337b002490eda7727171fcb9dbf.xml": {
    "once": true,
@@ -676,8 +735,8 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/ACC_Digital_Network_v2.png": {
    "once": true,
-   "sha256": "4d64cb30ab21430d2c1e7caeca71b054b5c5db79855cff7f18b1f3ddef86456f",
-   "size": 16606
+   "sha256": "4eb79f92d223cbd1c49220022009d97d995fa05fbd0b379c5a09eb8e0d318de2",
+   "size": 20714
   },
   "userdata/addon_data/pvr.iptvsimple/logos/AMC_Thrillers_v2.png": {
    "once": true,
@@ -781,8 +840,8 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/ESPN8_The_Ocho_v2.png": {
    "once": true,
-   "sha256": "d76684c9f0c28b0ab68183e2eca4d9bdc15b8f600409f17db064264f7212995d",
-   "size": 34317
+   "sha256": "c2eb47454b2d88492585f58bd1fdd73e9f770e16c001269dce1026376a672f93",
+   "size": 20215
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Easy_Listening.png": {
    "once": true,
@@ -821,13 +880,13 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/FIFA_v2.png": {
    "once": true,
-   "sha256": "ca5317bed09e53ad5ed3dc40928d4997f2b3daec3cdba3fd3b96cb8c1f6351ac",
-   "size": 14887
+   "sha256": "ed7b299e12b7f95819adc6f2f7793db317db14f8b3d1820d353690a41363a027",
+   "size": 12498
   },
   "userdata/addon_data/pvr.iptvsimple/logos/FITE_24_7_v2.png": {
    "once": true,
-   "sha256": "732fccceede88cd45e22c6ee54a8d05b157c9f541ffc1ad249b665b0c831839e",
-   "size": 29958
+   "sha256": "32bbba3c012e976f58e65766222fc43dd5c98f2a5454e3d8d129fd9dfa315bfb",
+   "size": 27296
   },
   "userdata/addon_data/pvr.iptvsimple/logos/FUEL_TV_v2.png": {
    "once": true,
@@ -861,13 +920,13 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/FloHockey_v2.png": {
    "once": true,
-   "sha256": "c71b6c7c50124f968841e9c44143adc0363d4f692a3b9b54578f9ea51ec29951",
-   "size": 40495
+   "sha256": "bc88c603f5a3f46b4ca55adec2cb3b9bd2784a372634712a0ec3492c605888a7",
+   "size": 40230
   },
   "userdata/addon_data/pvr.iptvsimple/logos/FloRacing_v2.png": {
    "once": true,
-   "sha256": "291f1b4a8a5c702b1bb4f8d3f130a6c02424e62b634cb923bbe2bbb19d83e2c9",
-   "size": 65306
+   "sha256": "58bd8b72640cab6718bc3ef8b8063146b57c35b06bb401eff82dcdea966dcf38",
+   "size": 46943
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Gusto_TV_v2.png": {
    "once": true,
@@ -951,8 +1010,8 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Monster_Jam_v2.png": {
    "once": true,
-   "sha256": "2434dcb31ea9c8d63799467ad8bea56c8aa9fdc9608a17695a043d4e4963e8c5",
-   "size": 829733
+   "sha256": "6788ee89cde607c4897baeebb86de2ef6f915f52362e18e3e5574a451d04a03c",
+   "size": 103918
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Moonbug_Kids_v2.png": {
    "once": true,
@@ -981,8 +1040,8 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/NBC_Sports_NOW_v2.png": {
    "once": true,
-   "sha256": "4d558262333b6381ca7c7f7899e97af50b66b60a619c153f68138bfb94966bab",
-   "size": 391941
+   "sha256": "f21886a8901c997f50f2c5347cbc94788694f71639be09a4e7099182b1a6554e",
+   "size": 48132
   },
   "userdata/addon_data/pvr.iptvsimple/logos/NFL_Channel_v2.png": {
    "once": true,
@@ -1041,13 +1100,13 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/PGA_Tour_v2.png": {
    "once": true,
-   "sha256": "f5788f93357faf53bf4b9a3d879e5ee49b726e4bc94d015a83c029c931fce844",
-   "size": 9843
+   "sha256": "478b013ef8da4f9bde0c60de6ace6dffb1913ddcabfe53c7aa1a25488fd03147",
+   "size": 63575
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Pac_12_Insider_v2.png": {
    "once": true,
-   "sha256": "ae3010a30c96c2f436f1abfae3a2fe5dee09e96fb3da583d180225acd4f5d4df",
-   "size": 25735
+   "sha256": "538789fe8d1e3ec724d8ed9b6d50da6ba8b2b4069f1b3a9cadfda9f496d6d51f",
+   "size": 44670
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Pluto_TV_Action_v2.png": {
    "once": true,
@@ -1166,13 +1225,13 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Racer_Select_v2.png": {
    "once": true,
-   "sha256": "58d4014c9a1de1c5790803e1467d2b0e7777b6e26d0d3502d10b8ce273648374",
-   "size": 45546
+   "sha256": "ddd755718e9ccde09dbb0ca277eee4905c8256c18ac5a8e7832e8a772a002b05",
+   "size": 17862
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Rally_TV_v2.png": {
    "once": true,
-   "sha256": "5e48ea429acb1c9dc147d84e23b06d59ef0eeeb3b44285dbd319bac22a0aeb77",
-   "size": 5927
+   "sha256": "209c6aefe2340bea05689e3659587abb541eeb6e055ff841c221aa1fdd26f960",
+   "size": 34383
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Red_Bull_TV.png": {
    "once": true,
@@ -1221,18 +1280,18 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Sport_5_4K_v2.png": {
    "once": true,
-   "sha256": "6098665bd35257bd8308a4fec4c52e099506e4e76b5f49c0f2454e8f3bac3ead",
-   "size": 7608
+   "sha256": "69dad2cb1e71de204257f742f511a2606f0b8e6955bbe67e9fdaffa982ad9227",
+   "size": 19899
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Gold_v2.png": {
    "once": true,
-   "sha256": "0d9f69d253ef12e26dcde1228b31b937bdf58234aa24214d34f66c9b117ecbba",
-   "size": 7245
+   "sha256": "106ae341d0450c625c70c90e817488f205d815dcac47013f9b68b25b6a52d11b",
+   "size": 25906
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Live_v2.png": {
    "once": true,
-   "sha256": "d0a614993fb65eca1c7bd918cfdab11461405b87dbfe79bf6167844d484a6fa4",
-   "size": 8055
+   "sha256": "1a1ee5df2c86af2cf5b22a5152d86507c227ff6a1b8baafb32cc3feab12182fa",
+   "size": 19347
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Max_v2.png": {
    "once": true,
@@ -1241,23 +1300,23 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Plus_v2.png": {
    "once": true,
-   "sha256": "38d12dfd37ecc319bf31240dfca28d4f61963e941bda366273ba5eb04163a3ea",
-   "size": 7892
+   "sha256": "6df22a8fccf984b1b973b7267a86ffffba449deffd33a204840f22bcfc4012f1",
+   "size": 23785
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Sport_5_Stars_v2.png": {
    "once": true,
-   "sha256": "b1a9fe3364b9ceb2205df0f846b8dfd1df9fa3a731918175b495dd7b794a400c",
-   "size": 8056
+   "sha256": "803fbc5a27a0c289e4baabb8b76b3cf3b36a90a71f8efe94a3c574021a4c37a9",
+   "size": 28389
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Sport_5_v2.png": {
    "once": true,
-   "sha256": "8cb44121f8c556003af52ca99e461b20f33a6451cab1a9b833b33c506671a290",
-   "size": 1278
+   "sha256": "86eff0e6a6fa91c7dd2ef7b3376d1d445b40bf44e233a822c969ab3470eda11f",
+   "size": 27258
   },
   "userdata/addon_data/pvr.iptvsimple/logos/SportsGrid_v2.png": {
    "once": true,
-   "sha256": "63ea5cd15f3a8571672b22320157608d91429160a4a081b5907b10d535d6c2bf",
-   "size": 6897
+   "sha256": "b9f5ff68f8600506327667fa699338c8ae61ab7ffa7e96f9aa84907686367628",
+   "size": 39609
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Stadium_v2.png": {
    "once": true,
@@ -1291,8 +1350,8 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Strongman_Champions_League_v2.png": {
    "once": true,
-   "sha256": "6e251ce0a2646817cdf6296afc68eadf4d2b81fc3fbc4275420df8ce929a8abe",
-   "size": 57560
+   "sha256": "3d059f0df2fd10c7f89de35a7c4a09bef5d184f38b4f3a919391c04fdb260bc9",
+   "size": 170965
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Super_Toons_v2.png": {
    "once": true,
@@ -1301,8 +1360,8 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Swerve_Combat_v2.png": {
    "once": true,
-   "sha256": "334cfbf0a4c91f7000c78d5cccdded50569b62c208c77118de6a68660134e6a3",
-   "size": 27597
+   "sha256": "6fdc0d5483c64847d7c1cc450a373a596f93fe5de548d7c407e961f6efbdcae1",
+   "size": 20532
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Tastemade_v2.png": {
    "once": true,
@@ -1361,8 +1420,8 @@
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Unbeaten_v2.png": {
    "once": true,
-   "sha256": "4972ef9db9e9bebb1ef8586580fb5ed7fbdb77823d6dcae39a4d0bc5171f0126",
-   "size": 11868
+   "sha256": "11493b1ea92f5843ac089dab569bdb3e1c362d2a390fe2420ab6b64a91c316a9",
+   "size": 18286
   },
   "userdata/addon_data/pvr.iptvsimple/logos/Vevo_Hip_Hop_v2.png": {
    "once": true,
@@ -1558,6 +1617,11 @@
    "once": true,
    "sha256": "70b17b6d3e4288de274c352770c32637cef0e08f273cae08328b8c25368d50ee",
    "size": 86
+  },
+  "userdata/keymaps/nf_back.xml": {
+   "once": true,
+   "sha256": "e0b5b3c931309204bdc8f88ebc1ef1585ece3912b2f2eae9e98d6c3b150ddbcb",
+   "size": 683
   }
  },
  "names": {
@@ -1565,7 +1629,18 @@
   "7227": "Hagay"
  },
  "notes": [
-  "Live TV: 24 new sports channels (Sport 5 channels, ONE 2, FIFA+, PGA Tour, Rally TV, NBC Sports NOW and more) in the Sports group."
+  "Faster movie start: the version is picked right away (about 20-45 s to play instead of 40+); a poster screen with one loading bar appears the moment you press Play.",
+  "Resume or start over is asked right when you press Play, not after loading.",
+  "If a version does not respond (dead torrent), the next one is tried automatically after 20 s.",
+  "Movies: releases with burned-in subs, dubbed or foreign audio, or audio description are skipped automatically.",
+  "New \"Other Source\" button in the player menu: a side panel to pick another version; it continues from the same minute and remembers versions you already played.",
+  "English audio and English subtitles are turned on automatically when available.",
+  "The player menu and the pause screen show what is playing (4K / HDR / audio / size).",
+  "Back or Stop during a movie now asks \"Keep watching / Exit\" instead of leaving.",
+  "Fast-forward can no longer run past the end by mistake; only a movie that ends by itself goes back to the menu.",
+  "After a movie ends you go back to the menu you started it from, not a stuck \"Loading\" screen.",
+  "Watched movies and episodes are marked right away (kept on the box, no waiting for Trakt).",
+  "Live TV channel numbers fix themselves automatically when channels are added."
  ],
  "requires": {
   "plugin.video.elementum": "0.1.119",
@@ -1580,5 +1655,5 @@
   "chat": "-1005891759548",
   "token": "==QJiAgM7QTHJQAMnIhORsDVR8TT+5EKbUhUcoCA9MCKVYSJx80GAZlVZclUdxlS"
  },
- "version": 23
+ "version": 24
 }

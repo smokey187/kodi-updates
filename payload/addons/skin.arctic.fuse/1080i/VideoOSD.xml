@@ -74,6 +74,18 @@
             <textcolor>99FFFFFF</textcolor>
             <label>$INFO[System.Time]</label>
         </control>
+        <!-- claude 20261208: what is playing (resolution, HDR, audio, size) -->
+        <control type="label">
+            <right>96</right>
+            <top>116</top>
+            <width>900</width>
+            <height>40</height>
+            <align>right</align>
+            <font>font_mini_bold</font>
+            <textcolor>B3FFFFFF</textcolor>
+            <label>$VAR[NF_Pause_Quality]</label>
+            <visible>Player.HasVideo + !VideoPlayer.Content(livetv)</visible>
+        </control>
 
         <!-- ===== progress bar (scrubber) ===== -->
         <control type="group">
@@ -231,7 +243,8 @@
                 <onfocus>CancelAlarm(osdnf_hide,true)</onfocus>
                 <onfocus condition="!Player.Paused">AlarmClock(osdnf_hide,Dialog.Close(videoosd),00:06,silent)</onfocus>
                 <onclick>CancelAlarm(osdnf_hide,true)</onclick>
-                <onclick>PlayerControl(Stop)</onclick>
+                <onclick>Dialog.Close(videoosd)</onclick>
+                <onclick>RunScript(special://home/addons/plugin.video.nf.home/exitask.py)</onclick>
             </control>
             <control type="image">
                 <left>22</left>
@@ -262,6 +275,7 @@
                 <onleft>9111</onleft>
                 <onright condition="Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + !VideoPlayer.Content(livetv)">9113</onright>
                 <onright condition="VideoPlayer.Content(livetv)">9114</onright>
+                <onright condition="!Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength) + !VideoPlayer.Content(livetv) + !String.IsEmpty(Window(Home).Property(NF.Health))">9116</onright>
                 <onfocus>CancelAlarm(osdnf_hide,true)</onfocus>
                 <onfocus condition="!Player.Paused">AlarmClock(osdnf_hide,Dialog.Close(videoosd),00:06,silent)</onfocus>
                 <onclick>CancelAlarm(osdnf_hide,true)</onclick>
@@ -294,7 +308,7 @@
                 <label>Next Episode</label>
                 <onup>9100</onup>
                 <onleft>9112</onleft>
-                <onright>noop</onright>
+                <onright condition="!String.IsEmpty(Window(Home).Property(NF.Health))">9116</onright>
                 <onfocus>CancelAlarm(osdnf_hide,true)</onfocus>
                 <onfocus condition="!Player.Paused">AlarmClock(osdnf_hide,Dialog.Close(videoosd),00:06,silent)</onfocus>
                 <onclick>PlayerControl(Next)</onclick>
@@ -306,6 +320,42 @@
                 <height>26</height>
                 <aspectratio>keep</aspectratio>
                 <texture colordiffuse="$VAR[OSDNF_BtnColor_9113]">special://skin/extras/icons/forward-step.png</texture>
+            </control>
+        </control>
+        <!-- 9116 Other Source (Elementum only; claude 20261208): manual source list, resume at same minute -->
+        <control type="group">
+            <left>704</left>
+            <bottom>64</bottom>
+            <width>330</width>
+            <height>64</height>
+            <visible>!String.IsEmpty(Window(Home).Property(NF.Health)) + !VideoPlayer.Content(livetv) + !ControlGroup(9200).HasFocus()</visible>
+            <animation effect="slide" end="352,0" time="0" condition="Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)">Conditional</animation>
+            <control type="button" id="9116">
+                <texturefocus colordiffuse="FFFFFFFF" border="12">common/box.png</texturefocus>
+                <texturenofocus />
+                <font>font_mini_bold</font>
+                <textcolor>E6FFFFFF</textcolor>
+                <focusedcolor>FF141414</focusedcolor>
+                <textoffsetx>66</textoffsetx>
+                <aligny>center</aligny>
+                <label>Other Source</label>
+                <onup>9100</onup>
+                <onleft condition="Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)">9113</onleft>
+                <onleft condition="!Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)">9112</onleft>
+                <onright>noop</onright>
+                <onfocus>CancelAlarm(osdnf_hide,true)</onfocus>
+                <onfocus condition="!Player.Paused">AlarmClock(osdnf_hide,Dialog.Close(videoosd),00:06,silent)</onfocus>
+                <onclick>CancelAlarm(osdnf_hide,true)</onclick>
+                <onclick>Dialog.Close(videoosd)</onclick>
+                <onclick>RunScript(special://home/addons/plugin.video.nf.home/switch.py)</onclick>
+            </control>
+            <control type="image">
+                <left>22</left>
+                <top>19</top>
+                <width>26</width>
+                <height>26</height>
+                <aspectratio>keep</aspectratio>
+                <texture colordiffuse="$VAR[OSDNF_BtnColor_9116]">special://skin/extras/icons/arrows-rotate.png</texture>
             </control>
         </control>
         <!-- 9114 Channels / 9115 Guide (live TV only) -->

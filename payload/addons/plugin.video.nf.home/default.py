@@ -1,7 +1,7 @@
 # plugin.video.nf.home - home-screen rows (reads rows.json written by the service; no network here)
-import re, sys, time, urllib.parse
+import json, os, re, sys, time, urllib.parse
 import xbmc, xbmcgui, xbmcplugin
-from lib import EL, IMG, ROWS, GENRES, HOME, category_list, load_json, load_state, save_json, STATE, bump_rev, publish_labels, log
+from lib import EL, IMG, ROWS, GENRES, HOME, PROFILE,category_list, load_json, load_state, save_json, STATE, bump_rev, publish_labels, log
 
 HANDLE = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].lstrip('-').isdigit() else -1
 ARGS = dict(urllib.parse.parse_qsl(sys.argv[2][1:])) if len(sys.argv) > 2 else {}
@@ -68,13 +68,16 @@ def short_plot(p, lim=230, minlen=80):
     return cut + '\u2026'
 
 
+WATCHED = load_json(os.path.join(PROFILE, 'watched.json'), {})  # claude 20261208: local watched list, never cleared
+
+
 def make_item(it, dismiss_key=None):
     k = it['k']
     if k == 'genre':
         return genre_tile(it)
     if k == 'movie':
         label = it['title']
-        path = it.get('path') or EL + 'movie/%d/play/%s' % (it['id'], q('%s (%s)' % (it['title'], it.get('year', ''))))
+        path = it.get('path') or BASE + '?play=movie&id=%d' % it['id']  # claude 20261208: fast Play (sources.py)
         folder = False
     elif k == 'tv':
         label = it['title']
@@ -82,8 +85,7 @@ def make_item(it, dismiss_key=None):
         folder = True
     else:
         label = '%s  ·  S%dE%d' % (it['show'], it['s'], it['e'])
-        path = it.get('path') or EL + 'show/%d/season/%d/episode/%d/play/%s' % (
-            it['id'], it['s'], it['e'], q('%s S%02dE%02d' % (it['show'], it['s'], it['e'])))
+        path = it.get('path') or BASE + '?play=episode&id=%d&s=%d&e=%d' % (it['id'], it['s'], it['e'])
         folder = False
     li = xbmcgui.ListItem(label=label, offscreen=True)
     tag = li.getVideoInfoTag()
@@ -99,6 +101,9 @@ def make_item(it, dismiss_key=None):
         tag.setGenres(it['genres'])
     if it.get('rating'):
         tag.setRating(float(it['rating']), int(it.get('votes') or 0), 'tmdb', True)
+    wkey = 'movie:%d' % it['id'] if k == 'movie' else ('episode:%d:%d:%d' % (it['id'], it['s'], it['e']) if k == 'episode' else '')
+    if wkey and wkey in WATCHED:  # claude 20261208: seen on this box (service.py), shown before Trakt catches up
+        tag.setPlaycount(1)
     if k == 'episode':
         tag.setTvShowTitle(it['show'])
         tag.setSeason(it['s'])
@@ -287,8 +292,73 @@ def dismiss(key):
     bump_rev()
 
 
+def ask_resume(kind, tmdb, s, e):
+    """claude 20261208: ask "Resume / Start over" right at the click, not after Elementum has buffered.
+    Returns the position in seconds to resume at (service.py seeks there once video starts), 'never' (from the
+    start) or 'cancel'. Elementum always gets doresume=never, so it does not ask again after buffering."""
+    try:
+        from lib import history
+        r = history().get(('movie', int(tmdb), 0, 0) if kind == 'movie' else ('tv', int(tmdb), int(s), int(e)))
+    except Exception as ex:
+        log('resume lookup failed: %s' % ex, xbmc.LOGWARNING)
+        r = None
+    if not r or not r.get('inprogress'):
+        return 'never'
+    pos = int(r['bm']['pos'])
+    cover = HOME.getProperty('NF.Cover')
+    HOME.clearProperty('NF.Cover')  # the cover would hide the dialog
+    i = xbmcgui.Dialog().contextmenu(['Resume from %d:%02d:%02d' % (pos // 3600, pos % 3600 // 60, pos % 60),
+                                      'Start from the beginning'])
+    if cover and i >= 0:
+        HOME.setProperty('NF.Cover', cover)
+    return {0: str(pos), 1: 'never'}.get(i, 'cancel')
+
+
+def fast_play(a):
+    """claude 20261208: pick the torrent here (Torrentio, Burst rules, prefetched on the info page) and hand
+    Elementum a magnet: skips Elementum's Burst run and one extra Python start (~8-10 s). Kodi resolves the
+    returned plugin:// path again. Falls back to Elementum's own search when nothing fits."""
+    kind = 'movie' if a['play'] == 'movie' else 'show'
+    tmdb, s, e = a.get('id'), a.get('s'), a.get('e')
+    if not HOME.getProperty('NF.Cover'):  # claude 20261208: row click (no skin Play button) - poster cover now
+        for k, labels in (('poster', ('ListItem.Art(poster)', 'ListItem.Art(tvshow.poster)')),
+                          ('fanart', ('ListItem.Art(fanart)', 'ListItem.Art(landscape)')),
+                          ('clearlogo', ('ListItem.Art(clearlogo)', 'ListItem.Art(tvshow.clearlogo)')),
+                          ('title', ('ListItem.TVShowTitle', 'ListItem.Title')), ('year', ('ListItem.Year',))):
+            HOME.setProperty('NF.Load.' + k, next((v for v in map(xbmc.getInfoLabel, labels) if v), ''))
+        HOME.setProperty('NF.Load.time', time.strftime('%H:%M:%S'))
+        HOME.setProperty('NF.Cover', '1')
+    resume = a.get('resume') or ask_resume(kind, tmdb, s, e)
+    if resume == 'cancel':
+        HOME.clearProperty('NF.Cover')
+        xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem(offscreen=True))
+        return
+    url = ''
+    try:
+        import sources
+        sources.remember(kind, tmdb, s, e)
+        x = sources.best(kind, tmdb, s, e)
+        if x:
+            url = sources.play_url(kind, tmdb, s, e, x)
+            if resume.isdigit():
+                HOME.setProperty('NF.ResumeAt', resume)
+            else:
+                HOME.clearProperty('NF.ResumeAt')
+            sources.remember(kind, tmdb, s, e, x)
+            log('fast play %s/%s: %s %s %.1f GB %d seeds, resume=%s' % (kind, tmdb, x['res'], x['name'], x['gb'], x['seeds'], resume))
+            # claude 20261208: service.py retries with the next version if this magnet never resolves
+            HOME.setProperty('NF.FastTry', json.dumps([sys.argv[0] + '?' + urllib.parse.urlencode(dict(a, resume=resume)), x['hash']]))
+    except Exception as ex:
+        log('fast play failed, Elementum search instead: %s' % ex, xbmc.LOGWARNING)
+    if not url:
+        url = EL + ('movie/%s/play' % tmdb if kind == 'movie' else 'show/%s/season/%s/episode/%s/play' % (tmdb, s, e))
+    xbmcplugin.setResolvedUrl(HANDLE, True, xbmcgui.ListItem(path=url, offscreen=True))
+
+
 action = ARGS.get('action')
-if action == 'dismiss':
+if ARGS.get('play'):
+    fast_play(ARGS)
+elif action == 'dismiss':
     dismiss(ARGS['key'])
 elif action == 'open_genre':
     if HANDLE >= 0:

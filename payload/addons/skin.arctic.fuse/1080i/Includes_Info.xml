@@ -3335,7 +3335,7 @@
                             <font>font_main_bold</font>
                             <textcolor>$PARAM[colordiffuse]_90</textcolor>
                             <visible>!String.IsEmpty($PARAM[container]ListItem.Duration) + !String.IsEqual($PARAM[container]ListItem.Duration(h),0)</visible>
-                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Rating,   ·   TMDb ,]$INFO[$PARAM[container]ListItem.Genre,   ·   ]$INFO[$PARAM[container]ListItem.Duration(h),   ·   ,h ]$INFO[$PARAM[container]ListItem.Duration(mm),,m]$INFO[$PARAM[container]ListItem.EndTime,   ·   Ends ,]</label>
+                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Rating,   ·   IMDb ,]$INFO[$PARAM[container]ListItem.Genre,   ·   ]$INFO[$PARAM[container]ListItem.Duration(h),   ·   ,h ]$INFO[$PARAM[container]ListItem.Duration(mm),,m]$INFO[$PARAM[container]ListItem.EndTime,   ·   Ends ,]</label>
                         </control>
                         <control type="label">
                             <width>1700</width>
@@ -3344,7 +3344,7 @@
                             <font>font_main_bold</font>
                             <textcolor>$PARAM[colordiffuse]_90</textcolor>
                             <visible>!String.IsEmpty($PARAM[container]ListItem.Duration) + String.IsEqual($PARAM[container]ListItem.Duration(h),0)</visible>
-                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Rating,   ·   TMDb ,]$INFO[$PARAM[container]ListItem.Genre,   ·   ]$INFO[$PARAM[container]ListItem.Duration(mm),   ·   ,m]$INFO[$PARAM[container]ListItem.EndTime,   ·   Ends ,]</label>
+                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Rating,   ·   IMDb ,]$INFO[$PARAM[container]ListItem.Genre,   ·   ]$INFO[$PARAM[container]ListItem.Duration(mm),   ·   ,m]$INFO[$PARAM[container]ListItem.EndTime,   ·   Ends ,]</label>
                         </control>
                         <control type="label">
                             <width>1700</width>
@@ -3353,7 +3353,7 @@
                             <font>font_main_bold</font>
                             <textcolor>$PARAM[colordiffuse]_90</textcolor>
                             <visible>String.IsEmpty($PARAM[container]ListItem.Duration)</visible>
-                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Rating,   ·   TMDb ,]$INFO[$PARAM[container]ListItem.Genre,   ·   ]</label>
+                            <label>$INFO[$PARAM[container]ListItem.Year]$INFO[$PARAM[container]ListItem.Rating,   ·   IMDb ,]$INFO[$PARAM[container]ListItem.Genre,   ·   ]</label>
                         </control>
                     </control>
 

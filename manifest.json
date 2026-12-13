@@ -34,6 +34,16 @@
    "id": "stream-2",
    "script": "actions/stream-2.sh",
    "sha256": "0fd4c516e69b4ff981396a6cd2414146a82cb155b24eccab6af6a697563383a0"
+  },
+  {
+   "id": "renumber-4",
+   "script": "actions/renumber-4.sh",
+   "sha256": "e19d146c8f8f90ef975ff5b42f2871bab1a470a33f16a4a09192726e17c66ffc"
+  },
+  {
+   "id": "sync-1",
+   "script": "actions/sync-1.sh",
+   "sha256": "4f61126aab99a20f6ad21bff8cc0d5afe3853be0e0ccfd536f52e7c238a71829"
   }
  ],
  "enable": [
@@ -75,6 +85,26 @@
    "sha256": "fb51e2dfe8f75b7bc8339e65c7138046d31307d532ae5cf6810d735bf587e51e",
    "size": 1102
   },
+  "addons/plugin.video.idanplus/resources/lib/common.py": {
+   "sha256": "1353679ffb707929055cd9477b695b32db58b8b7b5b026e2efd002d03e5bd169",
+   "size": 34455
+  },
+  "addons/plugin.video.idanplus/resources/lib/iptv.py": {
+   "sha256": "712e73b3e43cd24c19abccb5cdff3fab9b9aa1b96394817539751095c2b93400",
+   "size": 9277
+  },
+  "addons/plugin.video.idanplus/resources/lib/keshet.py": {
+   "sha256": "d351e7f89a0a887b258c9dd891f2f461c758c67bf445f3306645c28bfdeaa95b",
+   "size": 39063
+  },
+  "addons/plugin.video.idanplus/resources/lib/service.py": {
+   "sha256": "6270068aa350a023830df64c524c3556896a8abc8d3422ea8205f27ba661aec3",
+   "size": 2338
+  },
+  "addons/plugin.video.idanplus/resources/main.py": {
+   "sha256": "ea5538f40b313108751dfc8d4460c7f173bef05428ebaa00e29a4225728fe4d7",
+   "size": 28382
+  },
   "addons/plugin.video.nf.home/addon.xml": {
    "sha256": "9fc7983049776759646c05ee13ce45bdd0fc98ea3c49c84b1251a60593304cbd",
    "size": 2093
@@ -92,12 +122,16 @@
    "size": 40
   },
   "addons/plugin.video.nf.home/default.py": {
-   "sha256": "1e2097b2368b9d004bef87a2960c1f6e2798135e06ad167b47a4b1633a32b22b",
-   "size": 18938
+   "sha256": "0fc98785cbf81c31cf8fd8ee9fd9b6bc1358341a0070ae78e6ec6d915336c9cc",
+   "size": 19324
   },
   "addons/plugin.video.nf.home/exitask.py": {
    "sha256": "7f47f4e534cb5fef5b2bdb27652f187b5a1366128d26eae32d1ac1e89ecf98c7",
    "size": 1575
+  },
+  "addons/plugin.video.nf.home/imdb.py": {
+   "sha256": "6e8e636958635c7b5828b6e58cf2982212977f70740fcc4cd300174610b3c07d",
+   "size": 6419
   },
   "addons/plugin.video.nf.home/lib.py": {
    "sha256": "264c1b2e0ac79db1082fe0c58274bffb1bc2c2d0d3218fa559c2e1138baf9c21",
@@ -212,8 +246,8 @@
    "size": 8774
   },
   "addons/plugin.video.nf.home/service.py": {
-   "sha256": "a17025ac9eb1235dc929723cb6f7e31eacf4f32f1375946d7ec00d6f2a002123",
-   "size": 16930
+   "sha256": "6dda1a2cc6596e55709383ea28d381adc3ec077ee403f3e35bd266c412bfc783",
+   "size": 17229
   },
   "addons/plugin.video.nf.home/sources.py": {
    "sha256": "d20bc10e651477bb80d1c324fe6bf100e45a7f9c0a9d7d1e788530790284721c",
@@ -552,7 +586,7 @@
    "size": 65007
   },
   "addons/skin.arctic.fuse/1080i/Includes_Info.xml": {
-   "sha256": "e270094e96f3fbcc54129a02fa12e79848f03ebf047c8e9def63749cf1da0d25",
+   "sha256": "e562d849f58a439fa236712accf9a96d7d9884585fc2a774725ad6cfebd94303",
    "size": 186350
   },
   "addons/skin.arctic.fuse/1080i/Includes_Items.xml": {
@@ -1626,24 +1660,18 @@
  },
  "names": {
   "217f": "Jeff",
-  "7227": "Hagay"
+  "7227": "Hagay",
+  "81bc": "rapoport"
  },
  "notes": [
-  "Faster movie start: the version is picked right away (about 20-45 s to play instead of 40+); a poster screen with one loading bar appears the moment you press Play.",
-  "Resume or start over is asked right when you press Play, not after loading.",
-  "If a version does not respond (dead torrent), the next one is tried automatically after 20 s.",
-  "Movies: releases with burned-in subs, dubbed or foreign audio, or audio description are skipped automatically.",
-  "New \"Other Source\" button in the player menu: a side panel to pick another version; it continues from the same minute and remembers versions you already played.",
-  "English audio and English subtitles are turned on automatically when available.",
-  "The player menu and the pause screen show what is playing (4K / HDR / audio / size).",
-  "Back or Stop during a movie now asks \"Keep watching / Exit\" instead of leaving.",
-  "Fast-forward can no longer run past the end by mistake; only a movie that ends by itself goes back to the menu.",
-  "After a movie ends you go back to the menu you started it from, not a stuck \"Loading\" screen.",
-  "Watched movies and episodes are marked right away (kept on the box, no waiting for Trakt).",
-  "Live TV channel numbers fix themselves automatically when channels are added."
+  "Ratings now show IMDb score (updated weekly from IMDb) instead of TMDb.",
+  "Live TV: Israeli channels are back at 1-33 (channel order fix), and the guide has the groups Poland, News, Sports, Music, Nature, Travel.",
+  "Channel 12 and other Keshet live channels open faster.",
+  "TV switches to the box input automatically; 4K movies allowed up to 10 GB."
  ],
  "requires": {
   "plugin.video.elementum": "0.1.119",
+  "plugin.video.idanplus": "4.0.6",
   "plugin.video.themoviedb.helper": "6.21.5",
   "plugin.video.youtube": "7.4.4a",
   "script.elementum.burst": "0.0.102",
@@ -1655,5 +1683,5 @@
   "chat": "-1005891759548",
   "token": "==QJiAgM7QTHJQAMnIhORsDVR8TT+5EKbUhUcoCA9MCKVYSJx80GAZlVZclUdxlS"
  },
- "version": 24
+ "version": 25
 }

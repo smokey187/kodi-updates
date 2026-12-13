@@ -351,6 +351,11 @@ def main():
             log('watched: %d titles from Kodi history' % (len(w) - n))
     except Exception as ex:
         log('watched seed failed: %s' % ex, xbmc.LOGWARNING)
+    try:  # claude 20261209: IMDb ratings database (weekly) + IMDb ids of the home rows, in the background
+        import imdb
+        threading.Thread(target=imdb.loop, args=(mon, player), daemon=True).start()
+    except Exception as ex:
+        log('imdb thread failed: %s' % ex, xbmc.LOGWARNING)
     first = True
     while not mon.abortRequested():
         if time.time() >= mon.due and not player.isPlayingVideo():

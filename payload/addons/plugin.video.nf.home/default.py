@@ -16,6 +16,15 @@ ROW_NAMES = [
 ]
 
 
+def imdb_attach(items):
+    """claude 20261209: IMDb rating onto each title (it['imdb']); a failure just leaves titles without a rating."""
+    try:
+        import imdb
+        imdb.attach(items)
+    except Exception as ex:
+        log('imdb ratings failed: %s' % ex, xbmc.LOGWARNING)
+
+
 def img(p, size):
     return IMG + size + p if p else ''
 
@@ -99,8 +108,8 @@ def make_item(it, dismiss_key=None):
         tag.setPremiered(it['date'])
     if it.get('genres'):
         tag.setGenres(it['genres'])
-    if it.get('rating'):
-        tag.setRating(float(it['rating']), int(it.get('votes') or 0), 'tmdb', True)
+    if it.get('imdb'):   # claude 20261209: IMDb rating (imdb.py), no TMDb fallback
+        tag.setRating(float(it['imdb'][0]), int(it['imdb'][1]), 'imdb', True)
     wkey = 'movie:%d' % it['id'] if k == 'movie' else ('episode:%d:%d:%d' % (it['id'], it['s'], it['e']) if k == 'episode' else '')
     if wkey and wkey in WATCHED:  # claude 20261208: seen on this box (service.py), shown before Trakt catches up
         tag.setPlaycount(1)
@@ -180,6 +189,7 @@ def list_row(row, kind):
         items = (data.get('rows') or {}).get(row, [])
     if kind in ('movie', 'tv') and row not in ('genre', 'cat'):
         items = [i for i in items if i['k'] == 'genre' or (i['k'] == 'movie') == (kind == 'movie')]
+    imdb_attach(items)
     out = []
     for it in items:
         key = '%s:%d' % ('movie' if it['k'] == 'movie' else 'tv', it['id'])
@@ -253,6 +263,7 @@ def see_all_url(row, kind, n, data):
 def grid(src, kind, sid, page, name):
     from lib import grid_page
     items, more = grid_page(src, kind, sid, page)
+    imdb_attach(items)
     out = []
     for it in items:
         try:

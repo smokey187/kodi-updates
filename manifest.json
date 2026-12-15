@@ -442,7 +442,7 @@
    "size": 5878
   },
   "addons/service.smoke.updater/addon.xml": {
-   "sha256": "d6ca2763b6da293f5c70b190e3362735b4038e37f59c46cf001bddcfe5b2fe99",
+   "sha256": "60190020050adaabbac0a960424458c6d202f3820ee2efe8a738cb57beb33388",
    "size": 851
   },
   "addons/service.smoke.updater/default.py": {
@@ -450,8 +450,8 @@
    "size": 1231
   },
   "addons/service.smoke.updater/service.py": {
-   "sha256": "d1fd8133ca980d9349e74aae98059b82a36cb2408eb0aea1b2a6058e80e2f027",
-   "size": 24645
+   "sha256": "54067ae8f681e392faa5b41563cbe275c316a28ce35a342b93d57dc9698751d4",
+   "size": 25828
   },
   "addons/service.studio.logo.fallback/addon.xml": {
    "sha256": "33b400a2f6b0ebfad694019ad5429ad9c35b4c25e4fe789e7f5ea399a73774f9",
@@ -1660,14 +1660,12 @@
  },
  "names": {
   "217f": "Jeff",
+  "6a65": "sami",
   "7227": "Hagay",
   "81bc": "rapoport"
  },
  "notes": [
-  "Ratings now show IMDb score (updated weekly from IMDb) instead of TMDb.",
-  "Live TV: Israeli channels are back at 1-33 (channel order fix), and the guide has the groups Poland, News, Sports, Music, Nature, Travel.",
-  "Channel 12 and other Keshet live channels open faster.",
-  "TV switches to the box input automatically; 4K movies allowed up to 10 GB."
+  "Box names in Telegram reports now come from the bot (/name in the channel), no update needed for new names."
  ],
  "requires": {
   "plugin.video.elementum": "0.1.119",
@@ -1683,5 +1681,5 @@
   "chat": "-1005891759548",
   "token": "==QJiAgM7QTHJQAMnIhORsDVR8TT+5EKbUhUcoCA9MCKVYSJx80GAZlVZclUdxlS"
  },
- "version": 25
+ "version": 26
 }

@@ -127,7 +127,11 @@ def box_name():
         except (IOError, OSError):
             pass
     code = mac or socket.gethostname()
-    nice = (load_state().get('names') or {}).get(code)  # owner's names for the boxes, from the manifest
+    st = load_state()
+    names = st.get('pin_names')
+    if names is None:
+        names = st.get('names') or {}
+    nice = names.get(code.lower())  # pinned bot message wins, else names from the manifest
     return '%s [%s]' % (nice, code) if nice else '%s [%s]' % (name, code)
 
 
@@ -167,6 +171,31 @@ def flush_outbox():
         st = load_state()
         st['outbox'] = st.get('outbox', [])[sent:]
         save_state(st)
+
+
+PIN_HEADER = '\U0001F4DB Box names'
+
+
+def pinned_names(tg):
+    """Names from the bot's pinned channel message ('<code> = <name>' lines). None if unavailable."""
+    if not tg or not tg.get('token') or not tg.get('chat'):
+        return None
+    try:
+        token = tg_token(tg['token'])
+        body = urllib.parse.urlencode({'chat_id': tg['chat']}).encode()
+        r = json.loads(urllib.request.urlopen('https://api.telegram.org/bot%s/getChat' % token, body, timeout=20).read().decode())
+        text = ((r.get('result') or {}).get('pinned_message') or {}).get('text') or ''
+    except Exception as e:
+        log('pinned names: %s' % e, xbmc.LOGWARNING)
+        return None
+    if not text.startswith(PIN_HEADER):
+        return None
+    out = {}
+    for line in text.splitlines()[1:]:
+        k, sep, v = line.partition(' = ')
+        if sep and k.strip() and v.strip():
+            out[k.strip().lower()] = v.strip()
+    return out
 
 
 def hello():
@@ -305,6 +334,10 @@ def check(monitor, foreground):
         save_state(st)
     if st.get('names') != man.get('names'):
         st['names'] = man.get('names')
+        save_state(st)
+    pn = pinned_names(st.get('tg'))
+    if pn is not None and st.get('pin_names') != pn:
+        st['pin_names'] = pn
         save_state(st)
     flush_outbox()
     if ver in st.get('bad', []):
